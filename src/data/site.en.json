@@ -1,0 +1,167 @@
+{
+  "locale": "en",
+  "languageName": "English",
+  "profile": {
+    "name": "Gabriele Bovina",
+    "role": "IT Specialist",
+    "goal": "Network Engineer",
+    "location": "Ferrara, Italy",
+    "email": "gabrielebovina@outlook.it",
+    "github": "https://github.com/ZELA2000",
+    "linkedin": "https://www.linkedin.com/in/gabrielebovina",
+    "instagram": "https://www.instagram.com/bovinagabriele",
+    "experience": [],
+    "education": [],
+    "certifications": []
+  },
+  "navigation": {
+    "about": "About",
+    "path": "My path",
+    "projects": "Projects",
+    "notes": "Field notes",
+    "behind": "How it's built",
+    "contact": "Contact"
+  },
+  "common": {
+    "home": "Home",
+    "readMore": "Read project",
+    "readNote": "Read note",
+    "published": "Published",
+    "backToProjects": "All projects",
+    "backToNotes": "All notes",
+    "notFound": "Page not found",
+    "goHome": "Back home",
+    "lastUpdated": "Updated"
+  },
+  "home": {
+    "title": "IT Specialist in Ferrara | Gabriele Bovina",
+    "description": "Portfolio of Gabriele Bovina, an IT Specialist in Ferrara on a path toward Network Engineering. Systems, infrastructure and networking.",
+    "kicker": "IT SPECIALIST · NEXT HOP: NETWORK ENGINEER",
+    "headline": "IT Specialist today.<br /><em>Network Engineer</em> next.",
+    "intro": "I work in IT and I'm steering my next chapter toward networking: networks, routing, switching and troubleshooting.",
+    "primaryAction": "Explore my path",
+    "secondaryAction": "Get in touch",
+    "mapLabel": "CONCEPT MAP · EXPLORE THE NODES",
+    "mapTitle": "NETWORK STUDY MAP",
+    "routeHeading": "From systems<br />to <em>networks.</em>",
+    "routeIntro": "A path built on my current IT experience and the skills I want to develop.",
+    "steps": [
+      {
+        "label": "NOW",
+        "title": "IT Specialist",
+        "description": "Systems, servers, virtualization and IT operations: the foundation for my next step.",
+        "state": "CURRENT FOUNDATION"
+      },
+      {
+        "label": "NEXT FOCUS",
+        "title": "Networking",
+        "description": "Deepen my knowledge of TCP/IP, subnetting, VLANs, routing, switching and network troubleshooting.",
+        "state": "IN PROGRESS"
+      },
+      {
+        "label": "GOAL",
+        "title": "Network Engineer",
+        "description": "Design, maintain and improve reliable, secure networks built to evolve.",
+        "state": "NEXT DESTINATION"
+      }
+    ],
+    "currentSkillsTitle": "The foundation today",
+    "currentSkillsDescription": "Systems and tools behind my current IT experience.",
+    "currentSkills": ["Linux", "Docker", "Nginx", "Proxmox", "Windows Server", "VMware", "Git", "Bash"],
+    "networkSkillsTitle": "The next layer",
+    "networkSkillsDescription": "Topics to deepen on the path toward Network Engineering.",
+    "networkSkills": ["TCP/IP", "Subnetting", "VLAN", "Routing", "Switching", "DNS / DHCP", "VPN", "Firewall"],
+    "projectsHeading": "Projects &<br /><em>side quests.</em>",
+    "projectsIntro": "Personal experiments across systems, code and design: the maker side of my journey.",
+    "notesHeading": "Notes from the <em>journey.</em>",
+    "notesIntro": "Concepts, experiments and lessons from exploring networks and infrastructure.",
+    "contactHeading": "Let's build<br /><em>meaningful</em> connections.",
+    "contactIntro": "I'm open to conversations, collaborations and opportunities across IT and networking."
+  },
+  "pages": {
+    "about": {
+      "slug": "about",
+      "title": "About Gabriele Bovina | IT Specialist",
+      "description": "Meet Gabriele Bovina, an IT Specialist in Ferrara working with systems and infrastructure and moving toward Network Engineering.",
+      "eyebrow": "ABOUT",
+      "heading": "A solid base. Networks are <em>what's next.</em>",
+      "intro": "I'm curious about what happens beneath the surface: how systems communicate, where traffic flows and what makes a network reliable.",
+      "sections": [
+        { "title": "Where I'm starting", "body": "I currently work as an IT Specialist. My foundation is built around systems, servers, virtualization and IT operations: skills I want to carry forward as I grow into networking." },
+        { "title": "The next chapter", "body": "I want to deepen my understanding of networks and protocols, learn to read traffic flows and become more effective at troubleshooting. This portfolio documents projects, experiments and progress, distinguishing what I do today from what I'm still learning." }
+      ]
+    },
+    "path": {
+      "slug": "network-path",
+      "title": "Path to Network Engineering | Gabriele Bovina",
+      "description": "Gabriele Bovina's professional path from IT Specialist toward networking skills and a future Network Engineer role.",
+      "eyebrow": "THE NEXT HOP",
+      "heading": "From systems to <em>networking.</em>",
+      "intro": "A deliberate transition: build on current IT experience and develop specialist skills for reliable, secure networks.",
+      "sections": [
+        { "title": "01 · Now: IT Specialist", "body": "Working with systems and services is the foundation of my current path. Understanding servers, operating systems and virtualised environments helps me see networking as part of a larger infrastructure." },
+        { "title": "02 · Learning focus: networking", "body": "Topics I want to develop include TCP/IP, subnetting, VLANs, routing, switching, DNS, DHCP, VPNs, firewalls and network troubleshooting." },
+        { "title": "03 · Goal: Network Engineer", "body": "My goal is to grow into a role where I can design, maintain and improve networks. I'll update this page with practical work and verified skills as I progress." }
+      ]
+    },
+    "projects": {
+      "slug": "projects",
+      "title": "Personal Projects | Gabriele Bovina",
+      "description": "Personal projects and labs by Gabriele Bovina across IT, web development, design and infrastructure.",
+      "eyebrow": "SELECTED WORK",
+      "heading": "Projects &<br /><em>side quests.</em>",
+      "intro": "Personal experiments across systems, code and design. Each project is described honestly, without unverified metrics or outcomes."
+    },
+    "notes": {
+      "slug": "notes",
+      "title": "Networking & IT Notes | Gabriele Bovina",
+      "description": "Study notes, experiments and networking concepts from Gabriele Bovina's journey toward Network Engineering.",
+      "eyebrow": "FIELD NOTES",
+      "heading": "Notes from the <em>journey.</em>",
+      "intro": "Personal notes and practical explanations: what I'm learning, with context and sources where useful."
+    },
+    "behind": {
+      "slug": "behind-the-scenes",
+      "title": "How This Site Is Built | Gabriele Bovina",
+      "description": "The architecture, content model and publishing workflow behind Gabriele Bovina's Astro portfolio on GitHub Pages.",
+      "eyebrow": "BEHIND THE SCENES",
+      "heading": "Clear content.<br /><em>Open structure.</em>",
+      "intro": "This site is static, bilingual and designed to be updated without editing components. Here's how the content and publishing workflow fit together.",
+      "sections": [
+        { "title": "Stack", "body": "Astro generates static HTML, so every URL has its own content and metadata. GitHub Actions publishes the generated files to GitHub Pages." },
+        { "title": "Content", "body": "Profile details and page copy live in src/data/site.it.json and src/data/site.en.json. Projects and notes are bilingual Markdown collections under src/content/. Each entry has validated metadata, a description and image alt text." },
+        { "title": "Languages and SEO", "body": "Italian is the primary language on the domain; English pages live under /en/. Canonical URLs, reciprocal hreflang links, the sitemap and structured data are generated or set at build time." },
+        { "title": "Publishing", "body": "Edit content files, commit and push to the main branch: the workflow builds and publishes the updated site. No GitHub token is exposed in the browser." }
+      ],
+      "treeTitle": "Where things live",
+      "tree": [
+        { "path": "src/data/site.it.json", "description": "Italian profile and page copy" },
+        { "path": "src/data/site.en.json", "description": "English profile and page copy" },
+        { "path": "src/content/projects/", "description": "Project pages in Markdown" },
+        { "path": "src/content/notes/", "description": "Bilingual posts and notes" },
+        { "path": "public/images/", "description": "Images and static files" },
+        { "path": "GUIDA-CONTENUTI.md", "description": "How to add new content" }
+      ]
+    },
+    "contact": {
+      "slug": "contact",
+      "title": "Contact | Gabriele Bovina, IT Specialist",
+      "description": "Contact Gabriele Bovina for conversations, collaborations and opportunities in IT and networking.",
+      "eyebrow": "CONTACT",
+      "heading": "Let's talk networks and <em>possibilities.</em>",
+      "intro": "I'm open to conversations, collaborations and opportunities across IT and networking."
+    },
+    "privacy": {
+      "slug": "privacy",
+      "title": "Privacy | Gabriele Bovina",
+      "description": "A straightforward privacy notice for Gabriele Bovina's personal portfolio.",
+      "eyebrow": "PRIVACY",
+      "heading": "Privacy, no <em>surprises.</em>",
+      "intro": "This site does not use analytics, advertising or tracking forms. The email link opens your mail application.",
+      "sections": [
+        { "title": "External resources", "body": "The site may load fonts from Google Fonts and images from Unsplash. Those providers may receive technical data such as your IP address when your browser requests these resources. Images can be replaced with local files in public/images/." },
+        { "title": "Contact", "body": "If you email me, I'll use the information in your message to reply. This static site does not collect or store the message itself." }
+      ]
+    }
+  }
+}

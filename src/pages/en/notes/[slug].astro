@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import NoteArticle from '../../../components/NoteArticle.astro';
+
+export async function getStaticPaths() {
+  const allNotes = await getCollection('notes');
+  return allNotes.filter((note) => note.data.locale === 'en' && !note.data.draft).map((note) => {
+    const translation = allNotes.find((entry) => entry.data.locale === 'it' && entry.data.routeSlug === note.data.translationSlug && !entry.data.draft);
+    return {
+      params: { slug: note.data.routeSlug },
+      props: {
+        note,
+        alternatePaths: {
+          it: translation ? `/appunti/${translation.data.routeSlug}/` : '/appunti/',
+          en: `/en/notes/${note.data.routeSlug}/`
+        }
+      }
+    };
+  });
+}
+
+const { note, alternatePaths } = Astro.props;
+---
+
+<NoteArticle note={note} locale="en" alternatePaths={alternatePaths} />

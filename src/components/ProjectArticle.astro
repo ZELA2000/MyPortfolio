@@ -1,0 +1,64 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import { content, routeFor, type Locale, type LocalizedPaths } from '../data/routes';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+  alternatePaths: LocalizedPaths;
+}
+
+const { project, locale, alternatePaths }: Props = Astro.props;
+const site = content[locale];
+const { Content } = await project.render();
+const canonicalPath = locale === 'en' ? `/en/projects/${project.data.routeSlug}/` : `/progetti/${project.data.routeSlug}/`;
+const breadcrumbs = [
+  { name: site.common.home, path: routeFor(locale, 'home') },
+  { name: site.navigation.projects, path: routeFor(locale, 'projects') },
+  { name: project.data.title, path: canonicalPath }
+];
+const schema = {
+  '@type': 'CreativeWork',
+  name: project.data.title,
+  description: project.data.description,
+  url: new URL(canonicalPath, Astro.site).href,
+  image: project.data.image,
+  inLanguage: locale,
+  keywords: project.data.tags,
+  creator: { '@type': 'Person', name: site.profile.name, url: new URL('/', Astro.site).href }
+};
+---
+
+<SiteLayout
+  locale={locale}
+  pageKey="projects"
+  title={`${project.data.title} | ${site.profile.name}`}
+  description={project.data.description}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  image={project.data.image}
+  schema={schema}
+  breadcrumbs={breadcrumbs}
+>
+  <main>
+    <article class="article-page section-wrap">
+      <header class="article-heading">
+        <p class="eyebrow"><span>{project.data.category}</span></p>
+        <h1>{project.data.title}</h1>
+        <p class="page-intro">{project.data.description}</p>
+      </header>
+      <figure class="article-cover">
+        <img src={project.data.image} alt={project.data.imageAlt} width="1200" height="800" fetchpriority="high" />
+        <figcaption>{project.data.imageAlt}</figcaption>
+      </figure>
+      <div class="article-tags tag-list">
+        {project.data.tags.map((tag: string) => <span>{tag}</span>)}
+      </div>
+      <div class="prose"><Content /></div>
+      <a class="text-link article-back" href={routeFor(locale, 'projects')}>
+        <span>{site.common.backToProjects}</span><span aria-hidden="true">↖</span>
+      </a>
+    </article>
+  </main>
+</SiteLayout>

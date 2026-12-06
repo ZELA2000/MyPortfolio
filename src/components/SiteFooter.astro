@@ -1,0 +1,20 @@
+---
+import { content, routeFor, type Locale } from '../data/routes';
+
+interface Props { locale: Locale }
+
+const { locale }: Props = Astro.props;
+const site = content[locale];
+---
+
+<footer class="footer section-wrap">
+  <a class="wordmark" href={routeFor(locale, 'home')}>
+    <span class="wordmark-mark">Z</span><span>ZELA<span class="wordmark-light">2000</span></span>
+  </a>
+  <span>© {new Date().getFullYear()} {site.profile.name}</span>
+  <nav class="footer-nav" aria-label={locale === 'it' ? 'Link e informazioni' : 'Links and information'}>
+    <a href={routeFor(locale, 'behind')}>{site.navigation.behind}</a>
+    <a href={routeFor(locale, 'privacy')}>{locale === 'it' ? 'Privacy' : 'Privacy'}</a>
+    <a class="back-top" href={routeFor(locale, 'home')}>{locale === 'it' ? 'HOME ↑' : 'HOME ↑'}</a>
+  </nav>
+</footer>

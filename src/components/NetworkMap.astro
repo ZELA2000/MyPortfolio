@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../data/routes';
+
+interface Props {
+  locale: Locale;
+  labels: { mapTitle: string; mapLabel: string };
+}
+
+const { locale, labels }: Props = Astro.props;
+const readouts = locale === 'it'
+  ? { router: 'ROUTER · traffico tra reti', switch: 'CORE SWITCH · LAN e VLAN', server: 'SERVER · servizi e segmenti', client: 'CLIENT · accesso alla rete' }
+  : { router: 'ROUTER · traffic between networks', switch: 'CORE SWITCH · LANs and VLANs', server: 'SERVER · services and segments', client: 'CLIENT · network access' };
+---
+
+<div class="hero-visual" data-network-map>
+  <img
+    src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+  />
+  <div class="visual-shade"></div>
+  <canvas class="network-canvas" aria-hidden="true"></canvas>
+  <span class="visual-index">{labels.mapTitle} · 01</span>
+  <div class="visual-caption">
+    <span class="caption-kicker">{labels.mapLabel}</span>
+    <span class="network-readout" aria-live="polite">{readouts.router}</span>
+  </div>
+  <button class="network-node node-router is-selected" type="button" data-network-node="router" aria-pressed="true" aria-label="Router">
+    <span class="node-light"></span><span>ROUTER</span>
+  </button>
+  <button class="network-node node-switch" type="button" data-network-node="switch" aria-pressed="false" aria-label="Core switch">
+    <span class="node-light"></span><span>CORE SWITCH</span>
+  </button>
+  <button class="network-node node-server" type="button" data-network-node="server" aria-pressed="false" aria-label="Server">
+    <span class="node-light"></span><span>SERVER</span>
+  </button>
+  <button class="network-node node-client" type="button" data-network-node="client" aria-pressed="false" aria-label="Client">
+    <span class="node-light"></span><span>CLIENT</span>
+  </button>
+</div>
+
+<script>
+  const maps = document.querySelectorAll<HTMLDivElement>('[data-network-map]');
+  const readouts = {
+    it: { router: 'ROUTER · traffico tra reti', switch: 'CORE SWITCH · LAN e VLAN', server: 'SERVER · servizi e segmenti', client: 'CLIENT · accesso alla rete' },
+    en: { router: 'ROUTER · traffic between networks', switch: 'CORE SWITCH · LANs and VLANs', server: 'SERVER · services and segments', client: 'CLIENT · network access' }
+  } as const;
+
+  maps.forEach((map) => {
+    const buttons = map.querySelectorAll<HTMLButtonElement>('[data-network-node]');
+    const output = map.querySelector<HTMLElement>('.network-readout');
+    const canvas = map.querySelector<HTMLCanvasElement>('canvas');
+    if (!output || !canvas) return;
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((node) => {
+          const selected = node === button;
+          node.classList.toggle('is-selected', selected);
+          node.setAttribute('aria-pressed', String(selected));
+        });
+        const activeLocale = document.documentElement.lang === 'en' ? 'en' : 'it';
+        const node = button.dataset.networkNode as keyof typeof readouts.it;
+        output.textContent = readouts[activeLocale][node];
+      });
+    });
+
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const points = [{ x: 0.18, y: 0.26 }, { x: 0.55, y: 0.43 }, { x: 0.77, y: 0.23 }, { x: 0.34, y: 0.73 }];
+    const edges = [[0, 1], [1, 2], [1, 3], [0, 3]];
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+
+    const draw = (time = 0) => {
+      context.clearRect(0, 0, width, height);
+      edges.forEach(([start, end], index) => {
+        const first = points[start];
+        const second = points[end];
+        const x1 = first.x * width;
+        const y1 = first.y * height;
+        const x2 = second.x * width;
+        const y2 = second.y * height;
+        context.beginPath();
+        context.moveTo(x1, y1);
+        context.lineTo(x2, y2);
+        context.strokeStyle = 'rgba(190, 237, 139, 0.42)';
+        context.stroke();
+
+        if (!reduceMotion) {
+          const progress = (time / 1900 + index / edges.length) % 1;
+          context.beginPath();
+          context.arc(x1 + (x2 - x1) * progress, y1 + (y2 - y1) * progress, 2.5, 0, Math.PI * 2);
+          context.fillStyle = '#d5f064';
+          context.fill();
+        }
+      });
+      points.forEach(({ x, y }) => {
+        context.beginPath();
+        context.arc(x * width, y * height, 4, 0, Math.PI * 2);
+        context.fillStyle = '#d5f064';
+        context.fill();
+      });
+    };
+
+    const resize = () => {
+      const bounds = map.getBoundingClientRect();
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
+    };
+    const animate = (time: number) => {
+      draw(time);
+      frame = requestAnimationFrame(animate);
+    };
+
+    resize();
+    if (!reduceMotion) frame = requestAnimationFrame(animate);
+    new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      resize();
+      if (!reduceMotion) frame = requestAnimationFrame(animate);
+    }).observe(map);
+  });
+</script>

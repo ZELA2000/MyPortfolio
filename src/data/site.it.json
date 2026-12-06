@@ -1,0 +1,167 @@
+{
+  "locale": "it",
+  "languageName": "Italiano",
+  "profile": {
+    "name": "Gabriele Bovina",
+    "role": "IT Specialist",
+    "goal": "Network Engineer",
+    "location": "Ferrara, Italia",
+    "email": "gabrielebovina@outlook.it",
+    "github": "https://github.com/ZELA2000",
+    "linkedin": "https://www.linkedin.com/in/gabrielebovina",
+    "instagram": "https://www.instagram.com/bovinagabriele",
+    "experience": [],
+    "education": [],
+    "certifications": []
+  },
+  "navigation": {
+    "about": "Profilo",
+    "path": "Percorso",
+    "projects": "Progetti",
+    "notes": "Appunti",
+    "behind": "Come è fatto",
+    "contact": "Contatti"
+  },
+  "common": {
+    "home": "Home",
+    "readMore": "Leggi il progetto",
+    "readNote": "Leggi l'appunto",
+    "published": "Pubblicato",
+    "backToProjects": "Tutti i progetti",
+    "backToNotes": "Tutti gli appunti",
+    "notFound": "Pagina non trovata",
+    "goHome": "Torna alla home",
+    "lastUpdated": "Aggiornato"
+  },
+  "home": {
+    "title": "IT Specialist a Ferrara | Gabriele Bovina",
+    "description": "Portfolio di Gabriele Bovina, IT Specialist a Ferrara in percorso verso il Network Engineering. Sistemi, infrastruttura e networking.",
+    "kicker": "IT SPECIALIST · NEXT HOP: NETWORK ENGINEER",
+    "headline": "Oggi IT Specialist.<br />Domani, <em>Network Engineer.</em>",
+    "intro": "Lavoro nell'IT e sto orientando il mio percorso verso il networking: reti, routing, switching e troubleshooting.",
+    "primaryAction": "Segui il percorso",
+    "secondaryAction": "Parliamone",
+    "mapLabel": "MAPPA CONCETTUALE · ESPLORA I NODI",
+    "mapTitle": "NETWORK STUDY MAP",
+    "routeHeading": "Dai sistemi<br />alla <em>rete.</em>",
+    "routeIntro": "Un percorso costruito sulla mia esperienza IT e sulle competenze che voglio sviluppare.",
+    "steps": [
+      {
+        "label": "OGGI",
+        "title": "IT Specialist",
+        "description": "Sistemi, server, virtualizzazione e operatività IT: la base su cui costruisco il prossimo passo.",
+        "state": "BASE ATTUALE"
+      },
+      {
+        "label": "PROSSIMO FOCUS",
+        "title": "Networking",
+        "description": "Approfondire TCP/IP, subnetting, VLAN, routing, switching e troubleshooting di rete.",
+        "state": "IN CRESCITA"
+      },
+      {
+        "label": "OBIETTIVO",
+        "title": "Network Engineer",
+        "description": "Progettare, mantenere e migliorare reti affidabili, sicure e pronte a evolvere.",
+        "state": "PROSSIMA DESTINAZIONE"
+      }
+    ],
+    "currentSkillsTitle": "La base di oggi",
+    "currentSkillsDescription": "Sistemi e strumenti su cui si fonda la mia esperienza IT.",
+    "currentSkills": ["Linux", "Docker", "Nginx", "Proxmox", "Windows Server", "VMware", "Git", "Bash"],
+    "networkSkillsTitle": "Il prossimo livello",
+    "networkSkillsDescription": "Temi da approfondire nel percorso verso il Network Engineering.",
+    "networkSkills": ["TCP/IP", "Subnetting", "VLAN", "Routing", "Switching", "DNS / DHCP", "VPN", "Firewall"],
+    "projectsHeading": "Progetti &<br /><em>laboratorio.</em>",
+    "projectsIntro": "Esperimenti personali tra sistemi, codice e design: il lato maker del mio percorso.",
+    "notesHeading": "Appunti dal mio <em>percorso.</em>",
+    "notesIntro": "Concetti, esperimenti e cose imparate mentre approfondisco reti e infrastruttura.",
+    "contactHeading": "Costruiamo<br />connessioni che <em>contano.</em>",
+    "contactIntro": "Sono aperto a confronti, collaborazioni e opportunità nell'IT e nel networking."
+  },
+  "pages": {
+    "about": {
+      "slug": "profilo",
+      "title": "Profilo IT Specialist | Gabriele Bovina",
+      "description": "Conosci Gabriele Bovina, IT Specialist a Ferrara: sistemi, infrastruttura e il percorso verso il Network Engineering.",
+      "eyebrow": "PROFILO",
+      "heading": "La base c'è. La rete è il <em>prossimo passo.</em>",
+      "intro": "Mi interessa capire cosa succede sotto la superficie: come comunicano i sistemi, dove passa il traffico e cosa rende una rete affidabile.",
+      "sections": [
+        { "title": "Il mio punto di partenza", "body": "Oggi lavoro come IT Specialist. La mia base è fatta di sistemi, server, virtualizzazione e operatività IT: competenze che voglio portare con me mentre cresco verso una specializzazione nel networking." },
+        { "title": "Il prossimo capitolo", "body": "Voglio approfondire reti e protocolli, imparare a leggere i flussi di traffico e diventare più efficace nel troubleshooting. Questo portfolio documenta progetti, esperimenti e progressi, distinguendo ciò che faccio oggi da ciò che sto ancora imparando." }
+      ]
+    },
+    "path": {
+      "slug": "percorso-network",
+      "title": "Percorso verso Network Engineering | Gabriele Bovina",
+      "description": "Il percorso professionale di Gabriele Bovina: dall'IT Specialist alle competenze di networking e all'obiettivo Network Engineer.",
+      "eyebrow": "IL PROSSIMO HOP",
+      "heading": "Dai sistemi al <em>networking.</em>",
+      "intro": "Un passaggio consapevole: partire dall'esperienza IT attuale e sviluppare competenze specifiche per reti affidabili e sicure.",
+      "sections": [
+        { "title": "01 · Oggi: IT Specialist", "body": "La gestione di sistemi e servizi è la base del mio percorso attuale. Comprendere server, sistemi operativi e ambienti virtualizzati aiuta a vedere la rete come parte di un'infrastruttura più ampia." },
+        { "title": "02 · In approfondimento: networking", "body": "I temi che voglio sviluppare includono modello TCP/IP, subnetting, VLAN, routing, switching, DNS, DHCP, VPN, firewall e metodi di troubleshooting." },
+        { "title": "03 · Obiettivo: Network Engineer", "body": "Il mio obiettivo è crescere verso un ruolo in cui progettare, mantenere e migliorare reti. Aggiornerò questa pagina con attività, progetti e competenze verificate man mano che avanzo." }
+      ]
+    },
+    "projects": {
+      "slug": "progetti",
+      "title": "Progetti personali | Gabriele Bovina",
+      "description": "Progetti e laboratori personali di Gabriele Bovina tra IT, sviluppo web, design e infrastruttura.",
+      "eyebrow": "LAVORI SELEZIONATI",
+      "heading": "Progetti &<br /><em>laboratorio.</em>",
+      "intro": "Esperimenti personali tra sistemi, codice e design. I progetti sono descritti per quello che sono, senza metriche o risultati non verificati."
+    },
+    "notes": {
+      "slug": "appunti",
+      "title": "Appunti di networking e IT | Gabriele Bovina",
+      "description": "Appunti di studio, esperimenti e concetti di networking nel percorso di Gabriele Bovina verso il Network Engineering.",
+      "eyebrow": "FIELD NOTES",
+      "heading": "Appunti dal mio <em>percorso.</em>",
+      "intro": "Note personali e spiegazioni pratiche: quello che sto studiando, con contesto e fonti quando servono."
+    },
+    "behind": {
+      "slug": "dietro-le-quinte",
+      "title": "Come è fatto questo sito | Gabriele Bovina",
+      "description": "Architettura, contenuti e pubblicazione del portfolio di Gabriele Bovina: Astro, Markdown, JSON e GitHub Pages.",
+      "eyebrow": "DIETRO LE QUINTE",
+      "heading": "Contenuti chiari.<br /><em>Codice aperto.</em>",
+      "intro": "Il sito è statico, bilingue e pensato per essere aggiornato senza intervenire sui componenti. Ecco come sono organizzati contenuti e pubblicazione.",
+      "sections": [
+        { "title": "Stack", "body": "Astro genera HTML statico: ogni URL ha contenuto e metadati propri. I file risultanti vengono pubblicati su GitHub Pages tramite GitHub Actions." },
+        { "title": "Contenuti", "body": "Profilo e testi delle pagine vivono in src/data/site.it.json e src/data/site.en.json. Progetti e appunti sono raccolte Markdown bilingui sotto src/content/. Ogni scheda richiede metadati, descrizione e alt text per le immagini." },
+        { "title": "Lingue e SEO", "body": "L'italiano è la lingua principale sul dominio; le versioni inglesi hanno URL /en/. Canonical, hreflang reciproci, sitemap e dati strutturati vengono generati o impostati in fase di build." },
+        { "title": "Pubblicazione", "body": "Modificare i file dei contenuti, fare commit e push sul branch principale: la pipeline verifica e pubblica il nuovo sito. Nessun token GitHub viene esposto nel browser." }
+      ],
+      "treeTitle": "Dove trovare le cose",
+      "tree": [
+        { "path": "src/data/site.it.json", "description": "Profilo e testi italiani" },
+        { "path": "src/data/site.en.json", "description": "Profilo e testi inglesi" },
+        { "path": "src/content/projects/", "description": "Schede progetto in Markdown" },
+        { "path": "src/content/notes/", "description": "Articoli e appunti bilingui" },
+        { "path": "public/images/", "description": "Immagini e file statici" },
+        { "path": "GUIDA-CONTENUTI.md", "description": "Procedura per aggiungere contenuti" }
+      ]
+    },
+    "contact": {
+      "slug": "contatti",
+      "title": "Contatti | Gabriele Bovina, IT Specialist",
+      "description": "Contatta Gabriele Bovina per conversazioni, collaborazioni e opportunità nell'IT e nel networking.",
+      "eyebrow": "CONTATTI",
+      "heading": "Parliamo di reti e <em>possibilità.</em>",
+      "intro": "Sono disponibile per confronti, collaborazioni e opportunità in ambito IT e networking."
+    },
+    "privacy": {
+      "slug": "privacy",
+      "title": "Informativa privacy | Gabriele Bovina",
+      "description": "Informativa essenziale sulla privacy del portfolio personale di Gabriele Bovina.",
+      "eyebrow": "INFORMATIVA",
+      "heading": "Privacy, senza <em>sorprese.</em>",
+      "intro": "Questo sito non usa analytics, pubblicità o moduli di tracciamento. Per scrivermi, il link email apre il tuo client di posta.",
+      "sections": [
+        { "title": "Risorse esterne", "body": "Il sito può caricare font da Google Fonts e immagini da Unsplash. Questi fornitori possono ricevere dati tecnici come l'indirizzo IP quando il browser richiede le risorse. Le immagini possono essere sostituite con file locali in public/images/." },
+        { "title": "Contatti", "body": "Se mi scrivi via email, userò i dati contenuti nel messaggio solo per rispondere. Il sito statico non raccoglie né archivia autonomamente il messaggio." }
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://zela2000.org/sitemap-index.xml

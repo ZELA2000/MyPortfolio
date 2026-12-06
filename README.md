@@ -1,82 +1,46 @@
-# Gabriele Bovina Portfolio
+# ZELA2000 Portfolio
 
-Personal portfolio built with Astro and deployed through GitHub Actions to [zela2000.org](https://zela2000.org).
+Portfolio bilingue di Gabriele Bovina, generato come sito statico con Astro e pubblicato su GitHub Pages.
 
-This repo is static and data-driven. Most of the visible content lives in `src/data/`, so you can update copy, links, sections, and project data without changing the component structure.
+## Avvio locale
 
-## Stack
+Requisiti: Node.js 20.19+ e Corepack.
 
-- Astro 6
-- Tailwind CSS 4
-- TypeScript
-- GitHub Actions for deploys and dependency updates
-
-## Local Development
-
-Use Corepack to run the pinned pnpm version:
-
-```bash
+```sh
 corepack pnpm install
 corepack pnpm dev
 ```
 
-Build the site locally with:
+Per controllare la build di produzione:
 
-```bash
+```sh
 corepack pnpm build
+corepack pnpm preview
 ```
 
-The build output lands in `dist/`.
+## Aggiornare i contenuti
 
-## Configuration
+Non serve modificare i componenti per aggiornare testi, competenze, esperienze, progetti o appunti:
 
-The main content and metadata live here:
+- Profilo, navigazione e testi delle pagine: `src/data/site.it.json` e `src/data/site.en.json`.
+- Progetti: un file Markdown per lingua in `src/content/projects/`.
+- Appunti: un file Markdown per lingua in `src/content/notes/`.
+- Immagini: aggiungi file ottimizzati in `public/images/` e usa percorsi come `/images/projects/nome-progetto.webp`.
 
-- `src/data/personal.json` - name, bio, socials, contact info, and hero copy
-- `src/data/site.json` - SEO metadata, tagline, footer attribution, and services cards
-- `src/data/menu.json` - section navigation labels
-- `src/data/projects.json` - project cards and hero slider content
-- `src/data/expertise.json` - expertise section cards
-- `src/data/skills.json` - skills and icon references
+La procedura dettagliata e i modelli da copiare sono in [GUIDA-CONTENUTI.md](GUIDA-CONTENUTI.md). Puoi modificare i file in VS Code oppure usare **Edit this file** su GitHub. Un push su `main` avvia automaticamente la pubblicazione.
 
-The site is configured for the custom domain with these values:
+## Struttura e lingue
 
-- `SITE_URL=https://zela2000.org`
-- `BASE_PATH=/`
+- Italiano: `/`, `/profilo/`, `/percorso-network/`, `/progetti/`, `/appunti/`, `/dietro-le-quinte/`, `/contatti/`.
+- Inglese: `/en/` e le pagine equivalenti sotto `/en/`.
+- URL, title, description, canonical, hreflang, Open Graph e dati strutturati sono generati per ogni pagina.
+- Astro genera `sitemap-index.xml`; `robots.txt` lo segnala ai crawler.
+- La pagina **Come è fatto / Behind the scenes** spiega la struttura anche ai visitatori.
 
-Current profile data:
+## Pubblicazione e Google
 
-- Name: `Gabriele Bovina`
-- GitHub handle: `ZELA2000`
-- Public email: `gabrielebovina@outlook.it`
+Il workflow `.github/workflows/deploy.yml` compila e pubblica su GitHub Pages. In **Settings → Pages**, seleziona **GitHub Actions**. Il dominio personalizzato `zela2000.org` è configurato in `public/CNAME`.
 
-## Deploy on GitHub Pages
+Per controllare l'indicizzazione, verifica il dominio in Google Search Console tramite DNS e invia `https://zela2000.org/sitemap-index.xml`. L'indicizzazione e il posizionamento dipendono anche da contenuti utili, citazioni e tempo: nessuna modifica tecnica può garantire una posizione specifica.
 
-This repo is meant to deploy from GitHub Actions, not from a branch.
-
-1. In repository settings, set GitHub Pages source to `GitHub Actions`.
-2. Open **Actions** and run the workflow named **Deploy to GitHub Pages**.
-3. Keep `SITE_URL` and `BASE_PATH` aligned with the custom domain. For this project they should stay at `https://zela2000.org` and `/`.
-
-The workflow resolves the site URL and base path, builds `dist/`, and uploads the Pages artifact.
-
-## Update Dependencies
-
-The workflow **Update Dependencies** refreshes direct dependencies, pins the pnpm packageManager version, runs a security audit, and updates the README timestamp.
-
-Run it from **Actions** whenever you want to refresh the dependency tree.
-
-## Asset Generation
-
-The build process also refreshes generated assets when needed:
-
-- fonts under `public/fonts/`
-- generated icons under `public/images/icons/`
-- fetched GitHub images for projects when `GITHUB_USER` and `GITHUB_TOKEN` are available
-
-## Editing Notes
-
-- Update content in `src/data/` first. Most copy changes do not require component edits.
-- `corepack pnpm` is the safest way to run local commands in this workspace.
-- `update-deps.yml` is the place to change dependency update behavior.
-- If you add or remove sections, update `src/data/menu.json` to keep the navigation in sync.
+Il sito è statico e non include un pannello di amministrazione: non espone token GitHub nel browser e non richiede un servizio OAuth esterno.

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectArticle from '../../components/ProjectArticle.astro';
+
+export async function getStaticPaths() {
+  const allProjects = await getCollection('projects');
+  return allProjects.filter((project) => project.data.locale === 'it').map((project) => {
+    const translation = allProjects.find((entry) => entry.data.locale === 'en' && entry.data.routeSlug === project.data.translationSlug);
+    return {
+      params: { slug: project.data.routeSlug },
+      props: {
+        project,
+        alternatePaths: {
+          it: `/progetti/${project.data.routeSlug}/`,
+          en: translation ? `/en/projects/${translation.data.routeSlug}/` : '/en/projects/'
+        }
+      }
+    };
+  });
+}
+
+const { project, alternatePaths } = Astro.props;
+---
+
+<ProjectArticle project={project} locale="it" alternatePaths={alternatePaths} />

@@ -1,0 +1,32 @@
+---
+import { content, routeFor, type Locale, type NavigationKey, type RouteKey } from '../data/routes';
+
+interface Props {
+  locale: Locale;
+  pageKey: RouteKey;
+  alternatePath: string;
+}
+
+const { locale, pageKey, alternatePath }: Props = Astro.props;
+const site = content[locale];
+const navigationKeys: NavigationKey[] = ['about', 'path', 'projects', 'notes', 'behind', 'contact'];
+const otherLocale = locale === 'it' ? 'en' : 'it';
+---
+
+<header class="topbar">
+  <a class="wordmark" href={routeFor(locale, 'home')} aria-label={`${site.profile.name}, ${site.common.home}`}>
+    <span class="wordmark-mark">Z</span><span>ZELA<span class="wordmark-light">2000</span></span>
+  </a>
+  <nav class="main-nav" aria-label={locale === 'it' ? 'Navigazione principale' : 'Main navigation'}>
+    {navigationKeys.map((key) => (
+      <a href={routeFor(locale, key)} aria-current={pageKey === key ? 'page' : undefined}>
+        {site.navigation[key]}
+      </a>
+    ))}
+  </nav>
+  <div class="language-switch" aria-label={locale === 'it' ? 'Cambia lingua' : 'Change language'}>
+    <a href={routeFor(locale, 'home')} aria-current={locale === 'it' ? 'page' : undefined}>IT</a>
+    <span aria-hidden="true">/</span>
+    <a href={alternatePath ?? routeFor(otherLocale, 'home')} hreflang={otherLocale} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+  </div>
+</header>

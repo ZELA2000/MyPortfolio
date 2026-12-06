@@ -1,0 +1,133 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import NoteCard from './NoteCard.astro';
+import type { CollectionEntry } from 'astro:content';
+import { content, routeFor, type Locale, type PageKey, type LocalizedPaths, type NavigationKey, type ProfileRecord } from '../data/routes';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  alternatePaths: LocalizedPaths;
+  projectEntries?: CollectionEntry<'projects'>[];
+  noteEntries?: CollectionEntry<'notes'>[];
+}
+
+const { locale, pageKey, alternatePaths, projectEntries = [], noteEntries = [] }: Props = Astro.props;
+const site = content[locale];
+const page = site.pages[pageKey];
+const isProjects = pageKey === 'projects';
+const isNotes = pageKey === 'notes';
+const isContact = pageKey === 'contact';
+const profileSections = [
+  { title: locale === 'it' ? 'Esperienza' : 'Experience', records: site.profile.experience },
+  { title: locale === 'it' ? 'Formazione' : 'Education', records: site.profile.education },
+  { title: locale === 'it' ? 'Certificazioni' : 'Certifications', records: site.profile.certifications }
+].filter((section) => section.records.length > 0);
+const navigationLabels: Record<PageKey, string> = {
+  about: site.navigation.about,
+  path: site.navigation.path,
+  projects: site.navigation.projects,
+  notes: site.navigation.notes,
+  behind: site.navigation.behind,
+  contact: site.navigation.contact,
+  privacy: 'Privacy'
+};
+const breadcrumbs = [
+  { name: site.common.home, path: routeFor(locale, 'home') },
+  { name: navigationLabels[pageKey], path: routeFor(locale, pageKey) }
+];
+---
+
+<SiteLayout
+  locale={locale}
+  pageKey={pageKey}
+  title={page.title}
+  description={page.description}
+  canonicalPath={routeFor(locale, pageKey)}
+  alternatePaths={alternatePaths}
+  breadcrumbs={breadcrumbs}
+>
+  <main>
+    <header class="page-hero section-wrap">
+      <p class="eyebrow"><span>{page.eyebrow}</span></p>
+      <h1 set:html={page.heading} />
+      <p class="page-intro">{page.intro}</p>
+    </header>
+
+    {isProjects && (
+      <section class="section-wrap page-listing" aria-label={page.eyebrow}>
+        <div class="project-grid">
+          {projectEntries.map((project) => <ProjectCard project={project} locale={locale} />)}
+        </div>
+        {projectEntries.length === 0 && <p class="empty-state">{locale === 'it' ? 'I progetti arriveranno qui.' : 'Projects will appear here.'}</p>}
+      </section>
+    )}
+
+    {isNotes && (
+      <section class="section-wrap page-listing" aria-label={page.eyebrow}>
+        <div class="notes-grid">
+          {noteEntries.map((note) => <NoteCard note={note} locale={locale} />)}
+        </div>
+        {noteEntries.length === 0 && <p class="empty-state">{locale === 'it' ? 'I primi appunti arriveranno qui.' : 'The first field notes will appear here.'}</p>}
+      </section>
+    )}
+
+    {page.sections && (
+      <section class="section-wrap page-copy">
+        {page.sections.map((section) => (
+          <article class="content-section">
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+          </article>
+        ))}
+      </section>
+    )}
+
+    {pageKey === 'about' && profileSections.length > 0 && (
+      <section class="section-wrap profile-records">
+        {profileSections.map((section) => (
+          <div class="profile-record-group">
+            <h2>{section.title}</h2>
+            <div class="profile-record-list">
+              {section.records.map((record: ProfileRecord) => (
+                <article class="profile-record">
+                  <h3>{record.title ?? record.role ?? record.name}</h3>
+                  <p class="record-meta">{[record.organization, record.period, record.issuer, record.date].filter(Boolean).join(' · ')}</p>
+                  {record.description && <p>{record.description}</p>}
+                  {record.url && <a class="text-link" href={record.url} target="_blank" rel="noreferrer">{locale === 'it' ? 'Verifica' : 'Credential'} ↗</a>}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {page.tree && (
+      <section class="section-wrap structure-section">
+        <h2>{page.treeTitle}</h2>
+        <ul class="structure-list">
+          {page.tree.map((item) => (
+            <li><code>{item.path}</code><span>{item.description}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {isContact && (
+      <section class="section-wrap contact-page-links">
+        <a class="button button-dark" href={`mailto:${site.profile.email}`}>{site.profile.email}<span aria-hidden="true">↗</span></a>
+        <div class="social-links">
+          <a href={site.profile.github} target="_blank" rel="me noreferrer">GitHub ↗</a>
+          <a href={site.profile.linkedin} target="_blank" rel="me noreferrer">LinkedIn ↗</a>
+          <a href={site.profile.instagram} target="_blank" rel="me noreferrer">Instagram ↗</a>
+        </div>
+      </section>
+    )}
+
+    <div class="page-back section-wrap">
+      <a class="text-link" href={routeFor(locale, 'home')}><span>{site.common.goHome}</span><span aria-hidden="true">↖</span></a>
+    </div>
+  </main>
+</SiteLayout>
