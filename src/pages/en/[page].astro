@@ -1,29 +1,45 @@
 ---
-import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
-import ContentPage from '../../components/ContentPage.astro';
-import { content, alternateRoutes, type PageKey } from '../../data/routes';
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import ContentPage from "../../components/ContentPage.astro";
+import { content, alternateRoutes, type PageKey } from "../../data/routes";
 
 export function getStaticPaths() {
   const pageKeys = Object.keys(content.en.pages) as PageKey[];
   return pageKeys.map((pageKey) => ({
     params: { page: content.en.pages[pageKey].slug },
-    props: { pageKey }
+    props: { pageKey },
   }));
 }
 
-interface Props { pageKey: PageKey }
+interface Props {
+  pageKey: PageKey;
+}
 
 const { pageKey }: Props = Astro.props;
 const validPageKey = pageKey as PageKey;
-const allProjects = await getCollection('projects') as CollectionEntry<'projects'>[];
-const allNotes = await getCollection('notes') as CollectionEntry<'notes'>[];
-const projectEntries = validPageKey === 'projects'
-  ? allProjects.filter((entry) => entry.data.locale === 'en').sort((a, b) => a.data.order - b.data.order)
-  : [];
-const noteEntries = validPageKey === 'notes'
-  ? allNotes.filter((entry) => entry.data.locale === 'en' && !entry.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const allProjects = (await getCollection(
+  "projects",
+)) as CollectionEntry<"projects">[];
+const allNotes = (await getCollection("notes")) as CollectionEntry<"notes">[];
+const projectEntries =
+  validPageKey === "projects"
+    ? allProjects
+        .filter((entry) => entry.data.locale === "en")
+        .sort((a, b) => a.data.order - b.data.order)
+    : [];
+const noteEntries =
+  validPageKey === "notes"
+    ? allNotes
+        .filter((entry) => entry.data.locale === "en" && !entry.data.draft)
+        .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
     : [];
 ---
 
-<ContentPage locale="en" pageKey={validPageKey} projectEntries={projectEntries} noteEntries={noteEntries} alternatePaths={alternateRoutes(validPageKey)} />
+<ContentPage
+  locale="en"
+  pageKey={validPageKey}
+  projectEntries={projectEntries}
+  noteEntries={noteEntries}
+  alternatePaths={alternateRoutes(validPageKey)}
+/>

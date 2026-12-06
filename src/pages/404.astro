@@ -1,14 +1,24 @@
 ---
-import SiteLayout from '../components/SiteLayout.astro';
-import { content, routeFor } from '../data/routes.js';
+import SiteLayout from "../components/SiteLayout.astro";
+import { content, routeFor } from "../data/routes.js";
 
 const site = content.it;
 ---
 
-<SiteLayout locale="it" pageKey="home" title="404 | Gabriele Bovina" description="Pagina non trovata." canonicalPath="/404.html" indexable={false}>
+<SiteLayout
+  locale="it"
+  pageKey="home"
+  title="404 | Gabriele Bovina"
+  description="Pagina non trovata."
+  canonicalPath="/404.html"
+  indexable={false}
+>
   <main class="not-found section-wrap">
     <p class="eyebrow">404 · {site.common.notFound}</p>
     <h1>{site.common.notFound}</h1>
-    <a class="button button-dark" href={routeFor('it', 'home')}>{site.common.goHome}<span aria-hidden="true">↗</span></a>
+    <a class="button button-dark" href={routeFor("it", "home")}>
+      {site.common.goHome}
+      <span aria-hidden="true">↗</span>
+    </a>
   </main>
 </SiteLayout>

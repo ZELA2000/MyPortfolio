@@ -1,10 +1,15 @@
 ---
-import SiteLayout from './SiteLayout.astro';
-import type { CollectionEntry } from 'astro:content';
-import { content, routeFor, type Locale, type LocalizedPaths } from '../data/routes';
+import SiteLayout from "./SiteLayout.astro";
+import type { CollectionEntry } from "astro:content";
+import {
+  content,
+  routeFor,
+  type Locale,
+  type LocalizedPaths,
+} from "../data/routes";
 
 interface Props {
-  note: CollectionEntry<'notes'>;
+  note: CollectionEntry<"notes">;
   locale: Locale;
   alternatePaths: LocalizedPaths;
 }
@@ -12,15 +17,18 @@ interface Props {
 const { note, locale, alternatePaths }: Props = Astro.props;
 const site = content[locale];
 const { Content } = await note.render();
-const canonicalPath = locale === 'en' ? `/en/notes/${note.data.routeSlug}/` : `/appunti/${note.data.routeSlug}/`;
+const canonicalPath =
+  locale === "en"
+    ? `/en/notes/${note.data.routeSlug}/`
+    : `/appunti/${note.data.routeSlug}/`;
 const date = note.data.date.toISOString();
 const breadcrumbs = [
-  { name: site.common.home, path: routeFor(locale, 'home') },
-  { name: site.navigation.notes, path: routeFor(locale, 'notes') },
-  { name: note.data.title, path: canonicalPath }
+  { name: site.common.home, path: routeFor(locale, "home") },
+  { name: site.navigation.notes, path: routeFor(locale, "notes") },
+  { name: note.data.title, path: canonicalPath },
 ];
 const schema = {
-  '@type': 'BlogPosting',
+  "@type": "BlogPosting",
   headline: note.data.title,
   description: note.data.description,
   datePublished: date,
@@ -28,8 +36,16 @@ const schema = {
   mainEntityOfPage: new URL(canonicalPath, Astro.site).href,
   inLanguage: locale,
   keywords: note.data.tags,
-  author: { '@type': 'Person', name: site.profile.name, url: new URL('/', Astro.site).href },
-  publisher: { '@type': 'Person', name: site.profile.name, url: new URL('/', Astro.site).href }
+  author: {
+    "@type": "Person",
+    name: site.profile.name,
+    url: new URL("/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Person",
+    name: site.profile.name,
+    url: new URL("/", Astro.site).href,
+  },
 };
 ---
 
@@ -46,16 +62,29 @@ const schema = {
   <main>
     <article class="article-page section-wrap">
       <header class="article-heading">
-        <p class="eyebrow"><span>{site.common.published} · {note.data.date.toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span></p>
+        <p class="eyebrow">
+          <span>
+            {site.common.published} ·{" "}
+            {note.data.date.toLocaleDateString(
+              locale === "it" ? "it-IT" : "en-US",
+              { year: "numeric", month: "long", day: "numeric" },
+            )}
+          </span>
+        </p>
         <h1>{note.data.title}</h1>
         <p class="page-intro">{note.data.description}</p>
       </header>
       <div class="article-tags tag-list">
-        {note.data.tags.map((tag: string) => <span>{tag}</span>)}
+        {note.data.tags.map((tag: string) => (
+          <span>{tag}</span>
+        ))}
       </div>
-      <div class="prose"><Content /></div>
-      <a class="text-link article-back" href={routeFor(locale, 'notes')}>
-        <span>{site.common.backToNotes}</span><span aria-hidden="true">↖</span>
+      <div class="prose">
+        <Content />
+      </div>
+      <a class="text-link article-back" href={routeFor(locale, "notes")}>
+        <span>{site.common.backToNotes}</span>
+        <span aria-hidden="true">↖</span>
       </a>
     </article>
   </main>

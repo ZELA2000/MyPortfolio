@@ -1,22 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
-import NoteArticle from '../../components/NoteArticle.astro';
+import { getCollection } from "astro:content";
+import NoteArticle from "../../components/NoteArticle.astro";
 
 export async function getStaticPaths() {
-  const allNotes = await getCollection('notes');
-  return allNotes.filter((note) => note.data.locale === 'it' && !note.data.draft).map((note) => {
-    const translation = allNotes.find((entry) => entry.data.locale === 'en' && entry.data.routeSlug === note.data.translationSlug && !entry.data.draft);
-    return {
-      params: { slug: note.data.routeSlug },
-      props: {
-        note,
-        alternatePaths: {
-          it: `/appunti/${note.data.routeSlug}/`,
-          en: translation ? `/en/notes/${translation.data.routeSlug}/` : '/en/notes/'
-        }
-      }
-    };
-  });
+  const allNotes = await getCollection("notes");
+  return allNotes
+    .filter((note) => note.data.locale === "it" && !note.data.draft)
+    .map((note) => {
+      const translation = allNotes.find(
+        (entry) =>
+          entry.data.locale === "en" &&
+          entry.data.routeSlug === note.data.translationSlug &&
+          !entry.data.draft,
+      );
+      return {
+        params: { slug: note.data.routeSlug },
+        props: {
+          note,
+          alternatePaths: {
+            it: `/appunti/${note.data.routeSlug}/`,
+            en: translation
+              ? `/en/notes/${translation.data.routeSlug}/`
+              : "/en/notes/",
+          },
+        },
+      };
+    });
 }
 
 const { note, alternatePaths } = Astro.props;

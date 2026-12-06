@@ -1,21 +1,34 @@
 ---
-import { content, type Locale } from '../data/routes';
-import type { CollectionEntry } from 'astro:content';
+import { content, type Locale } from "../data/routes";
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  note: CollectionEntry<'notes'>;
+  note: CollectionEntry<"notes">;
   locale: Locale;
 }
 
 const { note, locale }: Props = Astro.props;
 const copy = content[locale];
-const path = locale === 'en' ? `/en/notes/${note.data.routeSlug}/` : `/appunti/${note.data.routeSlug}/`;
-const date = note.data.date.toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const path =
+  locale === "en"
+    ? `/en/notes/${note.data.routeSlug}/`
+    : `/appunti/${note.data.routeSlug}/`;
+const date = note.data.date.toLocaleDateString(
+  locale === "it" ? "it-IT" : "en-US",
+  { year: "numeric", month: "long", day: "numeric" },
+);
 ---
 
 <article class="note-card">
-  <p class="note-date">{date} · {note.data.tags.join(' / ')}</p>
-  <h3><a href={path}>{note.data.title}</a></h3>
+  <p class="note-date">
+    {date} · {note.data.tags.join(" / ")}
+  </p>
+  <h3>
+    <a href={path}>{note.data.title}</a>
+  </h3>
   <p>{note.data.description}</p>
-  <a class="text-link" href={path}>{copy.common.readNote}<span aria-hidden="true">↗</span></a>
+  <a class="text-link" href={path}>
+    {copy.common.readNote}
+    <span aria-hidden="true">↗</span>
+  </a>
 </article>

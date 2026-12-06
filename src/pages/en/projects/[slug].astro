@@ -1,22 +1,30 @@
 ---
-import { getCollection } from 'astro:content';
-import ProjectArticle from '../../../components/ProjectArticle.astro';
+import { getCollection } from "astro:content";
+import ProjectArticle from "../../../components/ProjectArticle.astro";
 
 export async function getStaticPaths() {
-  const allProjects = await getCollection('projects');
-  return allProjects.filter((project) => project.data.locale === 'en').map((project) => {
-    const translation = allProjects.find((entry) => entry.data.locale === 'it' && entry.data.routeSlug === project.data.translationSlug);
-    return {
-      params: { slug: project.data.routeSlug },
-      props: {
-        project,
-        alternatePaths: {
-          it: translation ? `/progetti/${translation.data.routeSlug}/` : '/progetti/',
-          en: `/en/projects/${project.data.routeSlug}/`
-        }
-      }
-    };
-  });
+  const allProjects = await getCollection("projects");
+  return allProjects
+    .filter((project) => project.data.locale === "en")
+    .map((project) => {
+      const translation = allProjects.find(
+        (entry) =>
+          entry.data.locale === "it" &&
+          entry.data.routeSlug === project.data.translationSlug,
+      );
+      return {
+        params: { slug: project.data.routeSlug },
+        props: {
+          project,
+          alternatePaths: {
+            it: translation
+              ? `/progetti/${translation.data.routeSlug}/`
+              : "/progetti/",
+            en: `/en/projects/${project.data.routeSlug}/`,
+          },
+        },
+      };
+    });
 }
 
 const { project, alternatePaths } = Astro.props;
