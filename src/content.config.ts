@@ -10,8 +10,8 @@ const projects = defineCollection({
     description: z.string().min(40).max(170),
     order: z.number().int().positive().default(100),
     category: z.string().min(2),
-    image: z.string().refine((value) => value.startsWith('/') || /^https?:\/\//.test(value)),
-    imageAlt: z.string().min(8),
+    image: z.string().refine((value) => value.startsWith('/') || /^https?:\/\//.test(value)).optional(),
+    imageAlt: z.string().min(8).optional(),
     tags: z.array(z.string()).min(1),
     featured: z.boolean().default(false)
   })

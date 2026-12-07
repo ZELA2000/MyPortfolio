@@ -7,14 +7,20 @@ const { locale }: Props = Astro.props;
 const site = content[locale];
 ---
 
-<footer class="footer section-wrap">
-  <a class="wordmark" href={routeFor(locale, 'home')}>
-    <span class="wordmark-mark">Z</span><span>ZELA<span class="wordmark-light">2000</span></span>
-  </a>
-  <span>© {new Date().getFullYear()} {site.profile.name}</span>
-  <nav class="footer-nav" aria-label={locale === 'it' ? 'Link e informazioni' : 'Links and information'}>
-    <a href={routeFor(locale, 'behind')}>{site.navigation.behind}</a>
-    <a href={routeFor(locale, 'privacy')}>{locale === 'it' ? 'Privacy' : 'Privacy'}</a>
-    <a class="back-top" href={routeFor(locale, 'home')}>{locale === 'it' ? 'HOME ↑' : 'HOME ↑'}</a>
-  </nav>
+<footer class="site-footer">
+  <div class="footer-top">
+    <a class="brand footer-brand" href={routeFor(locale, 'home')}>
+      <span class="brand-mark" aria-hidden="true">GB</span>
+      <span class="brand-name">{site.profile.name}<small>{site.profile.role}</small></span>
+    </a>
+    <p>{locale === 'it' ? 'Un archivio in evoluzione di lavoro, studio e idee.' : 'An evolving record of work, study and ideas.'}</p>
+    <a class="back-top" href={routeFor(locale, 'home')}>{locale === 'it' ? 'Torna all’inizio' : 'Back to top'} ↑</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© {new Date().getFullYear()} {site.profile.name}</span>
+    <nav class="footer-nav" aria-label={locale === 'it' ? 'Link e informazioni' : 'Links and information'}>
+      <a href={routeFor(locale, 'behind')}>{site.navigation.behind}</a>
+      <a href={routeFor(locale, 'privacy')}>{locale === 'it' ? 'Privacy' : 'Privacy'}</a>
+    </nav>
+  </div>
 </footer>

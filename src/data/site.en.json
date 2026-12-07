@@ -3,62 +3,135 @@
   "languageName": "English",
   "profile": {
     "name": "Gabriele Bovina",
-    "role": "IT Specialist",
+    "role": "IT Specialist Junior",
     "goal": "Network Engineer",
     "location": "Ferrara, Italy",
     "email": "gabrielebovina@outlook.it",
     "github": "https://github.com/ZELA2000",
     "linkedin": "https://www.linkedin.com/in/gabrielebovina",
     "instagram": "https://www.instagram.com/bovinagabriele",
-    "summary": "I’m studying Computer Science at the University of Ferrara and have gained hands-on experience in business IT support, troubleshooting and networking. My goal is to grow into a Network Engineer role.",
+    "summary": "I am an IT Specialist Junior at BF S.p.A. with experience in IT support, networks and web services. I study Computer Science and Artificial Intelligence, with networking as my professional direction.",
     "experience": [
       {
-        "title": "IT Systems Administrator and Support",
-        "organization": "Computer Cash Ferrara S.r.l.",
-        "location": "Ferrara",
-        "period": "15 July 2025 – 13 July 2026",
-        "description": "Fixed-term employment.",
-        "highlights": [
-          "Configured, maintained and troubleshot PCs, networks and peripherals.",
-          "Installed and set up software, operating systems and digital services.",
-          "Provided remote and on-site B2B support for business infrastructure.",
-          "Monitored and optimised IT infrastructure and processes."
-        ]
+        "title": "IT Specialist Junior",
+        "organization": "BF S.p.A.",
+        "location": "Jolanda di Savoia (Emilia-Romagna)",
+        "period": "September 2026 – present",
+        "description": "Full-time · on-site"
       },
       {
-        "title": "IT Support · school-to-work exchange",
+        "title": "Barista, waiter and beach attendant",
+        "organization": "Bagno Medusa n1",
+        "location": "Comacchio",
+        "period": "June – August 2026",
+        "description": "Seasonal · on-site",
+        "highlights": [
+          "Welcomed and assisted guests; worked at the bar, handled orders and served tables.",
+          "Set up umbrellas and sun loungers and kept the beach orderly.",
+          "Worked as part of a team and applied problem-solving in stressful situations.",
+          "Chose this experience to develop transferable skills and confirm my interest in continuing in IT."
+        ],
+        "skills": ["Customer service", "Teamwork", "Problem-solving"]
+      },
+      {
+        "title": "IT services · part-time",
+        "organization": "COMPUTER CASH FERRARA S.R.L.",
+        "location": "Ferrara",
+        "period": "July 2025 – July 2026",
+        "highlights": [
+          "Provided IT support and advice to business and private clients, remotely and on-site, across web, networks and telecommunications, systems administration, security and continuity.",
+          "Used Plesk, ISPConfig, Aruba Business, Aruba.it and Register.it panels for domains, hosting, databases and SSL.",
+          "Configured Yeastar cloud and on-premise VoIP and provisioned Yealink phones.",
+          "Installed, configured and monitored PCs, LAN/WLAN, peripherals and operating systems; troubleshot hardware and software.",
+          "Provided second-level support and handled tickets using AnyDesk and Quick Assist, as well as on-site visits.",
+          "Collaborated on operational efficiency and client solutions."
+        ],
+        "skills": ["IT support", "Web services and hosting", "LAN/WLAN", "Yeastar VoIP", "Yealink", "Troubleshooting", "Remote and on-site support"]
+      },
+      {
+        "title": "School internship",
         "organization": "ITCARE S.r.l.",
         "location": "Ferrara",
-        "period": "22 January – 9 February 2024",
-        "highlights": [
-          "Configured PCs and Microsoft 365 user accounts.",
-          "Studied Proxmox."
-        ]
+        "period": "January – February 2024",
+        "skills": ["Routing", "Computer science"]
+      },
+      {
+        "title": "Children’s entertainer",
+        "organization": "Orsa Summer Camp",
+        "period": "July 2023 · 1 month"
       }
     ],
     "education": [
       {
-        "title": "Bachelor’s degree in Computer Science",
-        "organization": "University of Ferrara",
-        "location": "Ferrara",
-        "period": "From 1 September 2025",
-        "description": "Currently in progress.",
-        "highlights": [
-          "Computer science and programming.",
-          "Discrete mathematics and algebraic structures.",
-          "Computer architecture and operating systems.",
-          "English language proficiency requirement."
-        ]
+        "title": "Bachelor’s degree · Computer Science / Artificial Intelligence",
+        "organization": "Università Telematica Pegaso",
+        "period": "October 2026 – present"
       },
       {
-        "title": "Upper secondary school diploma · Information Technology and Telecommunications, Computer Science track",
-        "organization": "IIS N. Copernico – A. Carpeggiani",
+        "title": "Scuola di Sviluppo Territoriale Ferrara",
+        "period": "September 2026 – present"
+      },
+      {
+        "title": "Bachelor’s programme · Computer Science",
+        "organization": "University of Ferrara",
         "location": "Ferrara",
-        "period": "25 September 2020 – 6 June 2025",
-        "description": "Final grade: 84."
+        "period": "September 2025 – October 2026"
+      },
+      {
+        "title": "Technical and vocational diploma · Information Technology and Telecommunications",
+        "organization": "IIS N. Copernico A. Carpeggiani",
+        "location": "Ferrara",
+        "period": "September 2020 – July 2025",
+        "description": "Grade: 84/100."
+      },
+      {
+        "title": "English Qualification · B1",
+        "organization": "University of Cambridge",
+        "period": "January – May 2024"
+      },
+      {
+        "title": "Artificial Intelligence",
+        "organization": "Associazione Luigi Lagrange",
+        "period": "October 2023 · 1 month"
       }
     ],
     "certifications": [
+      {
+        "title": "AI Fundamentals",
+        "issuer": "Google",
+        "date": "November 2026",
+        "url": "https://www.coursera.org/account/accomplishments/records/CXKV1O3WDTX4"
+      },
+      {
+        "title": "Accelerate Your Job Search with AI",
+        "issuer": "Google",
+        "date": "November 2026",
+        "url": "https://www.coursera.org/account/accomplishments/records/6IQHS3M6XPO6"
+      },
+      {
+        "title": "Cyber Security 101 (SEC1) Certificate",
+        "issuer": "TryHackMe",
+        "date": "August 2026 · expires August 2029",
+        "url": "https://assets.tryhackme.com/certification-certificate/6a84a95d89c4d2b6ab3f53c0.pdf"
+      },
+      {
+        "title": "Pre Security Certificate (Certificate of completion)",
+        "issuer": "TryHackMe",
+        "date": "August 2026 · expires August 2029",
+        "url": "https://tryhackme.com/certificate/THM-EV38M0SRIR"
+      },
+      {
+        "title": "Cyber Security 101 Certificate (Certificate of completion)",
+        "issuer": "TryHackMe",
+        "date": "August 2026 · expires August 2029",
+        "url": "https://tryhackme.com/certificate/THM-LE6RMKAADZ"
+      },
+      {
+        "title": "Pre Security (SEC0) Certificate",
+        "issuer": "TryHackMe",
+        "date": "July 2026 · expires July 2029",
+        "url": "https://assets.tryhackme.com/certification-certificate/6a58e365b449a338f248b11c.pdf"
+      },
       {
         "title": "Workplace Safety – High Risk",
         "issuer": "Istituto Istruzione Superiore N. Copernico – A. Carpeggiani",
@@ -74,34 +147,58 @@
     ],
     "skillGroups": [
       {
-        "category": "Programming",
+        "category": "Skills linked to work experience",
         "skills": [
-          { "name": "C" },
-          { "name": "JavaScript" },
-          { "name": "Python · Machine Learning" },
-          { "name": "Java", "level": "Beginner" }
+          { "name": "IT support and services" },
+          { "name": "PC, operating system and peripheral configuration and monitoring" },
+          { "name": "Hardware and software troubleshooting" },
+          { "name": "LAN/WLAN" },
+          { "name": "Plesk, ISPConfig, Aruba Business, Aruba.it and Register.it panels" },
+          { "name": "Domains, hosting, databases and SSL" },
+          { "name": "Yeastar cloud/on-premise VoIP and Yealink provisioning" },
+          { "name": "Tickets, AnyDesk, Quick Assist and on-site support" },
+          { "name": "Guest reception, bar and table service" }
         ]
       },
       {
-        "category": "Systems and networking",
+        "category": "Knowledge and topics associated with courses and study",
         "skills": [
-          { "name": "VPN" },
-          { "name": "Trend Micro" },
-          { "name": "Cloud PBX / VoIP" },
-          { "name": "Office and Windows troubleshooting" },
+          { "name": "Microsoft Windows" },
+          { "name": "Network Traffic Analysis" },
+          { "name": "Security Management" },
+          { "name": "Password Management" },
+          { "name": "Web Application Security" },
+          { "name": "Cybersecurity Strategy" },
+          { "name": "Malware Analysis" },
+          { "name": "Unix and operating systems" },
+          { "name": "Technical Acumen" },
+          { "name": "Cybersecurity" },
+          { "name": "Security Awareness" },
+          { "name": "Technical Analysis" },
+          { "name": "Computer Fundamentals" },
+          { "name": "Network Communications" },
+          { "name": "SharePoint" },
+          { "name": "Technical support" },
+          { "name": "Mathematics" },
+          { "name": "Programming and lab work" },
           { "name": "Docker" },
-          { "name": "Microsoft 365 administration" },
-          { "name": "IT support" },
-          { "name": "Windows / Linux systems" },
-          { "name": "Proxmox" }
-        ]
-      },
-      {
-        "category": "Soft skills",
-        "skills": [
-          { "name": "Listening" },
-          { "name": "Communication" },
-          { "name": "Fast learning" }
+          { "name": "Web development" },
+          { "name": "Python" },
+          { "name": "Node.js" },
+          { "name": "Paper documentation" },
+          { "name": "Microsoft servers" },
+          { "name": "Active Directory" },
+          { "name": "Windows Server" },
+          { "name": "Systems administration" },
+          { "name": "Hardware support" },
+          { "name": "Help Desk" },
+          { "name": "Routing" },
+          { "name": "Network security" },
+          { "name": "VLANs" },
+          { "name": "English" },
+          { "name": "IT technical services" },
+          { "name": "Telecommunications" },
+          { "name": "Computer science" }
         ]
       }
     ],
@@ -120,15 +217,6 @@
       }
     ],
     "volunteering": [
-      {
-        "title": "Children’s entertainer · summer camp",
-        "organization": "OrsaTour S.r.l.s.",
-        "period": "2–23 July 2023",
-        "highlights": [
-          "Welcomed children and provided direct support.",
-          "Organised activities."
-        ]
-      },
       {
         "title": "Volunteer",
         "organization": "Vola nel Cuore ODV",
@@ -164,106 +252,106 @@
     "lastUpdated": "Updated"
   },
   "home": {
-    "title": "IT Specialist in Ferrara | Gabriele Bovina",
-    "description": "Gabriele Bovina documents hands-on IT support experience and a professional development path toward Network Engineering.",
-    "kicker": "IT SPECIALIST · NEXT HOP: NETWORK ENGINEER",
-    "headline": "IT experience.<br /><em>Network Engineer</em> is the next step.",
-    "intro": "I have hands-on experience in IT operations—systems, networks and support—and continue to develop my path toward networking.",
+    "title": "IT Specialist Junior in Ferrara | Gabriele Bovina",
+    "description": "Documented IT support experience, computer science studies and a professional path towards networking: the profile of Gabriele Bovina.",
+    "kicker": "IT SPECIALIST JUNIOR · DIRECTION: NETWORKING",
+    "headline": "A foundation in IT.<br />Next step: <em>networking.</em>",
+    "intro": "I have gained experience in IT services, technical support and networking; since September 2026 I have worked as an IT Specialist Junior at BF S.p.A. Here I bring together my experience and topics to explore towards Network Engineering.",
     "primaryAction": "Explore my path",
     "secondaryAction": "Get in touch",
-    "mapLabel": "CONCEPT MAP · EXPLORE THE NODES",
-    "mapTitle": "NETWORK STUDY MAP",
-    "routeHeading": "From systems<br />to <em>networks.</em>",
-    "routeIntro": "I build on my IT experience while developing specialist networking skills step by step.",
+    "mapLabel": "PATH · EXPERIENCE, STUDY, GOAL",
+    "mapTitle": "A PATH TOWARDS NETWORKING",
+    "routeHeading": "From IT<br />to <em>networks.</em>",
+    "routeIntro": "IT experience is my starting point; networking is where I want to develop more specialist skills.",
     "steps": [
       {
         "label": "EXPERIENCE",
-        "title": "IT Specialist",
-        "description": "IT support, systems and networks: documented professional experience and a foundation for further development.",
+        "title": "IT Specialist Junior",
+        "description": "Documented experience in IT services, technical support and networking; my current role is listed without duties that have not been stated.",
         "state": "DOCUMENTED EXPERIENCE"
       },
       {
         "label": "NEXT FOCUS",
         "title": "Networking",
-        "description": "Development areas: TCP/IP, subnetting, VLANs, routing, switching and network troubleshooting.",
-        "state": "IN PROGRESS"
+        "description": "Topics to explore: TCP/IP, subnetting, VLANs, routing, switching and network troubleshooting.",
+        "state": "TO EXPLORE"
       },
       {
         "label": "GOAL",
         "title": "Network Engineer",
-        "description": "Design, maintain and improve reliable, secure networks built to evolve.",
-        "state": "NEXT DESTINATION"
+        "description": "Professional goal: contribute to the design, maintenance and improvement of reliable, secure networks.",
+        "state": "PROFESSIONAL GOAL"
       }
     ],
-    "currentSkillsTitle": "The foundation today",
-    "currentSkillsDescription": "Operational skills and tools that make up my current IT foundation.",
-    "currentSkills": ["Linux", "Docker", "Nginx", "Proxmox", "Windows Server", "VMware", "Git", "Bash"],
-    "networkSkillsTitle": "The next layer",
-    "networkSkillsDescription": "Topics to study and develop, not presented as current operational skills.",
-    "networkSkills": ["TCP/IP", "Subnetting", "VLAN", "Routing", "Switching", "DNS / DHCP", "VPN", "Firewall"],
-    "projectsHeading": "Projects &<br /><em>side quests.</em>",
-    "projectsIntro": "Personal projects and labs across systems, code and design, documenting my practical approach to IT.",
-    "notesHeading": "Notes from the <em>journey.</em>",
-    "notesIntro": "Study notes, concepts and experiments collected as I explore networks and infrastructure.",
-    "contactHeading": "Let's build<br /><em>meaningful</em> connections.",
-    "contactIntro": "Open to conversations, collaborations and professional opportunities in IT and, as I develop, networking."
+    "currentSkillsTitle": "IT foundations",
+    "currentSkillsDescription": "Documented operational work in IT support, web services, networking and VoIP telephony.",
+    "currentSkills": ["IT support", "Web/hosting panels", "Domains · hosting · databases · SSL", "LAN/WLAN", "Yeastar VoIP", "Yealink provisioning", "PC and peripheral configuration", "Troubleshooting", "Remote and on-site support"],
+    "networkSkillsTitle": "Topics to explore",
+    "networkSkillsDescription": "Networking skills and topics listed in my profile, alongside subjects to explore, distinct from operational experience.",
+    "networkSkills": ["Network communications", "Network Traffic Analysis", "Routing", "VLANs", "Network security", "TCP/IP", "Subnetting", "Switching"],
+    "projectsHeading": "Projects &<br /><em>labs.</em>",
+    "projectsIntro": "Documented projects covering management of a Minecraft community, a collection of materials for university studies and text-to-speech for Yeastar PBX systems.",
+    "notesHeading": "Notes along the <em>way.</em>",
+    "notesIntro": "Study notes on networks and infrastructure, including concepts, practical checks and sources where available.",
+    "contactHeading": "A conversation about<br /><em>IT and networks.</em>",
+    "contactIntro": "For conversations, collaborations and professional opportunities in IT. Networking is the direction in which I hope to grow."
   },
   "pages": {
     "about": {
       "slug": "about",
-      "title": "About Gabriele Bovina | IT Specialist",
-      "description": "Gabriele Bovina's profile: hands-on IT support experience and a professional goal in Network Engineering.",
-      "eyebrow": "ABOUT",
-      "heading": "IT experience. Networking is <em>what's next.</em>",
-      "intro": "I want to understand more about how systems communicate, how traffic moves and what contributes to network reliability.",
+      "title": "About Gabriele Bovina | IT Specialist Junior",
+      "description": "Documented IT services experience, computer science studies and a professional goal in Network Engineering: Gabriele Bovina’s profile.",
+      "eyebrow": "PROFESSIONAL PROFILE",
+      "heading": "IT experience.<br /><em>A direction: networks.</em>",
+      "intro": "I work as an IT Specialist Junior and have experience in IT services, client support and networks. I study Computer Science and Artificial Intelligence; networking remains the professional direction I want to explore.",
       "sections": [
-        { "title": "Professional experience · IT Specialist", "body": "I’m studying Computer Science at the University of Ferrara and have gained hands-on experience in business IT support, troubleshooting and networking. My experience and responsibilities are described in the sections below." },
-        { "title": "Goal · Network Engineering", "body": "I'm steering my path toward networks and protocols: I want to learn to read traffic flows and develop network troubleshooting skills. Projects, experiments and notes document that journey, distinguishing skills I have practised from topics I'm still learning." }
+        { "title": "Education and IT work", "body": "My background includes Computer Science studies at the University of Ferrara and Pegaso, as well as work in IT support, web services, networking and client assistance. Roles, education and areas of knowledge are listed separately." },
+        { "title": "Professional direction · Network Engineering", "body": "I want to explore networks and protocols in greater depth, better understand traffic flows and develop network troubleshooting skills. Projects, labs and notes document this path, separating what I have practised from the topics I plan to explore." }
       ]
     },
     "path": {
       "slug": "network-path",
       "title": "Path to Network Engineering | Gabriele Bovina",
-      "description": "Gabriele Bovina's path: IT experience, networking topics to develop and a goal of becoming a Network Engineer.",
-      "eyebrow": "THE NEXT HOP",
-      "heading": "From systems to <em>networking.</em>",
-      "intro": "My professional path builds on my IT experience and aims to develop specialist skills for reliable, secure networks.",
+      "description": "IT services experience, networking topics to explore and a professional goal of becoming a Network Engineer: Gabriele Bovina’s path.",
+      "eyebrow": "THE NEXT STEP",
+      "heading": "From IT experience to <em>networking.</em>",
+      "intro": "My experience in IT services, technical support and networking is the starting point; I want to explore networking further and develop specialist skills.",
       "sections": [
-        { "title": "01 · Experience: IT Specialist", "body": "I have worked in IT support, PC and network administration, and business infrastructure support. This experience is my professional foundation for understanding networking as part of a broader infrastructure." },
-        { "title": "02 · Skills to develop: networking", "body": "I'm developing my knowledge of TCP/IP, subnetting, VLANs, routing, switching, DNS, DHCP, VPNs, firewalls and network troubleshooting. These are growth areas, distinct from the operational skills in my current IT foundation." },
-        { "title": "03 · Goal: Network Engineer", "body": "My professional goal is to grow into a Network Engineer role focused on designing, maintaining and improving networks. I'll update this page with practical work and verified skills as I progress." }
+        { "title": "01 · IT experience", "body": "I have provided IT support and advice to business and private clients, remotely and on-site, configured PCs and LAN/WLAN, and supported web and VoIP services. My current role at BF S.p.A. is listed without attributing duties that have not been stated." },
+        { "title": "02 · Networking topics", "body": "Topics I want to explore include TCP/IP, subnetting, VLANs, routing, switching, DNS, DHCP, VPNs, firewalls and network troubleshooting. I treat these as areas of study, distinct from the operational skills in my IT foundation." },
+        { "title": "03 · Goal: Network Engineer", "body": "My goal is to grow into a Network Engineer role and contribute to the design, maintenance and improvement of networks. I’ll add practical work and skills here as they become documentable." }
       ]
     },
     "projects": {
       "slug": "projects",
       "title": "Personal Projects | Gabriele Bovina",
-      "description": "Personal projects and labs by Gabriele Bovina across IT, web development, design and infrastructure.",
-      "eyebrow": "SELECTED WORK",
-      "heading": "Projects &<br /><em>side quests.</em>",
-      "intro": "Personal projects and labs across IT, web development, design and infrastructure. Entries describe the documented work without claiming unverified metrics or outcomes."
+      "description": "Three projects by Gabriele Bovina: a Minecraft community, a university materials repository and text-to-speech for Yeastar PBX systems.",
+      "eyebrow": "PERSONAL PROJECTS",
+      "heading": "Projects &<br /><em>labs.</em>",
+      "intro": "A collection of three projects: managing a Minecraft community, materials for university studies and text-to-speech for Yeastar PBX systems. The descriptions are limited to documented activities."
     },
     "notes": {
       "slug": "notes",
       "title": "Networking & IT Notes | Gabriele Bovina",
-      "description": "Study notes, experiments and networking concepts from Gabriele Bovina's journey toward Network Engineering.",
+      "description": "Study notes and practical checks on IT and networking, collected as Gabriele Bovina works towards Network Engineering.",
       "eyebrow": "FIELD NOTES",
-      "heading": "Notes from the <em>journey.</em>",
-      "intro": "Personal notes on what I'm learning, with practical explanations, context and sources where useful."
+      "heading": "Ideas, tests and <em>notes.</em>",
+      "intro": "Personal notes on the topics I work through: explanations, practical checks and reference sources where available."
     },
     "behind": {
       "slug": "behind-the-scenes",
       "title": "How This Site Is Built | Gabriele Bovina",
-      "description": "The architecture, content model and publishing workflow behind Gabriele Bovina's Astro portfolio on GitHub Pages.",
-      "eyebrow": "BEHIND THE SCENES",
-      "heading": "Clear content.<br /><em>Open structure.</em>",
-      "intro": "This site is static, bilingual and designed to be updated without editing components. Here's how the content and publishing workflow fit together.",
+      "description": "How the bilingual content of Gabriele Bovina’s portfolio is organised and published with Astro and GitHub Pages.",
+      "eyebrow": "HOW IT’S BUILT",
+      "heading": "Clear content,<br /><em>static structure.</em>",
+      "intro": "The site is bilingual and static: content can be updated separately from its components. This page shows where it lives and how it is published.",
       "sections": [
-        { "title": "Stack", "body": "Astro generates static HTML, so every URL has its own content and metadata. GitHub Actions publishes the generated files to GitHub Pages." },
-        { "title": "Content", "body": "Profile details and page copy live in src/data/site.it.json and src/data/site.en.json. Projects and notes are bilingual Markdown collections under src/content/. Each entry has validated metadata, a description and image alt text." },
-        { "title": "Languages and SEO", "body": "Italian is the primary language on the domain; English pages live under /en/. Canonical URLs, reciprocal hreflang links, the sitemap and structured data are generated or set at build time." },
-        { "title": "Publishing", "body": "Edit content files, commit and push to the main branch: the workflow builds and publishes the updated site. No GitHub token is exposed in the browser." }
+        { "title": "Generation and publishing", "body": "Astro generates static HTML pages with dedicated content and metadata. GitHub Actions publishes the resulting files to GitHub Pages." },
+        { "title": "Where the content lives", "body": "Profile details and page copy live in src/data/site.it.json and src/data/site.en.json. Projects and notes are bilingual Markdown collections under src/content/. Project entries pair their text with metadata and, where provided, image descriptions." },
+        { "title": "Languages and discovery", "body": "Italian is the primary language on the domain; English pages are under /en/. Canonical URLs, reciprocal hreflang references, the sitemap and structured data are generated or configured at build time." },
+        { "title": "Updates", "body": "A commit and push to the main branch after content edits trigger the checking and publishing workflow. The site does not expose GitHub tokens in the browser." }
       ],
-      "treeTitle": "Where things live",
+      "treeTitle": "Content map",
       "tree": [
         { "path": "src/data/site.it.json", "description": "Italian profile and page copy" },
         { "path": "src/data/site.en.json", "description": "English profile and page copy" },
@@ -275,22 +363,22 @@
     },
     "contact": {
       "slug": "contact",
-      "title": "Contact | Gabriele Bovina, IT Specialist",
-      "description": "Contact Gabriele Bovina for conversations, collaborations and opportunities in IT and networking.",
+      "title": "Contact | Gabriele Bovina, IT Specialist Junior",
+      "description": "How to contact Gabriele Bovina about conversations, collaborations and professional opportunities in IT.",
       "eyebrow": "CONTACT",
-      "heading": "Let's talk networks and <em>possibilities.</em>",
-      "intro": "I'm open to conversations, collaborations and professional opportunities in IT and, as I develop, networking."
+      "heading": "Let’s talk IT<br />and <em>networks.</em>",
+      "intro": "For conversations, collaborations and professional opportunities in IT. Networking is the direction in which I hope to grow."
     },
     "privacy": {
       "slug": "privacy",
       "title": "Privacy | Gabriele Bovina",
-      "description": "A straightforward privacy notice for Gabriele Bovina's personal portfolio.",
+      "description": "Information about third-party resources and contact on Gabriele Bovina’s personal portfolio.",
       "eyebrow": "PRIVACY",
-      "heading": "Privacy, no <em>surprises.</em>",
-      "intro": "This site does not use analytics, advertising or tracking forms. The email link opens your mail application.",
+      "heading": "Privacy: what happens<br /><em>to your data.</em>",
+      "intro": "The site does not use analytics, advertising or tracking forms. The email link opens your email application.",
       "sections": [
-        { "title": "External resources", "body": "The site may load fonts from Google Fonts and images from Unsplash. Those providers may receive technical data such as your IP address when your browser requests these resources. Images can be replaced with local files in public/images/." },
-        { "title": "Contact", "body": "If you email me, I'll use the information in your message to reply. This static site does not collect or store the message itself." }
+        { "title": "Third-party resources", "body": "The site may load fonts from Google Fonts and images from Unsplash. Browser requests may send technical data, including your IP address, to those providers. Images can be replaced with local files in public/images/." },
+        { "title": "Email messages", "body": "If you contact me by email, I’ll use the information in your message to reply. The static site does not directly collect or store messages." }
       ]
     }
   }

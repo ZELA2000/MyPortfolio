@@ -1,15 +1,10 @@
 ---
-import SiteLayout from "./SiteLayout.astro";
-import type { CollectionEntry } from "astro:content";
-import {
-  content,
-  routeFor,
-  type Locale,
-  type LocalizedPaths,
-} from "../data/routes";
+import SiteLayout from './SiteLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import { content, routeFor, type Locale, type LocalizedPaths } from '../data/routes';
 
 interface Props {
-  note: CollectionEntry<"notes">;
+  note: CollectionEntry<'notes'>;
   locale: Locale;
   alternatePaths: LocalizedPaths;
 }
@@ -17,18 +12,22 @@ interface Props {
 const { note, locale, alternatePaths }: Props = Astro.props;
 const site = content[locale];
 const { Content } = await note.render();
-const canonicalPath =
-  locale === "en"
-    ? `/en/notes/${note.data.routeSlug}/`
-    : `/appunti/${note.data.routeSlug}/`;
+const canonicalPath = locale === 'en'
+  ? `/en/notes/${note.data.routeSlug}/`
+  : `/appunti/${note.data.routeSlug}/`;
 const date = note.data.date.toISOString();
+const formattedDate = note.data.date.toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 const breadcrumbs = [
-  { name: site.common.home, path: routeFor(locale, "home") },
-  { name: site.navigation.notes, path: routeFor(locale, "notes") },
+  { name: site.common.home, path: routeFor(locale, 'home') },
+  { name: site.navigation.notes, path: routeFor(locale, 'notes') },
   { name: note.data.title, path: canonicalPath },
 ];
 const schema = {
-  "@type": "BlogPosting",
+  '@type': 'BlogPosting',
   headline: note.data.title,
   description: note.data.description,
   datePublished: date,
@@ -36,16 +35,8 @@ const schema = {
   mainEntityOfPage: new URL(canonicalPath, Astro.site).href,
   inLanguage: locale,
   keywords: note.data.tags,
-  author: {
-    "@type": "Person",
-    name: site.profile.name,
-    url: new URL("/", Astro.site).href,
-  },
-  publisher: {
-    "@type": "Person",
-    name: site.profile.name,
-    url: new URL("/", Astro.site).href,
-  },
+  author: { '@type': 'Person', name: site.profile.name, url: new URL('/', Astro.site).href },
+  publisher: { '@type': 'Person', name: site.profile.name, url: new URL('/', Astro.site).href },
 };
 ---
 
@@ -60,32 +51,35 @@ const schema = {
   breadcrumbs={breadcrumbs}
 >
   <main id="main-content" tabindex="-1">
-    <article class="article-page section-wrap">
+    <nav class="breadcrumbs section-wrap" aria-label={locale === 'it' ? 'Percorso di navigazione' : 'Breadcrumb'}>
+      {breadcrumbs.map((item, index) => (
+        <>{index > 0 && <span aria-hidden="true">/</span>}
+          {index === breadcrumbs.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.path}>{item.name}</a>}
+        </>
+      ))}
+    </nav>
+    <article class="article-page section-wrap note-article">
       <header class="article-heading">
-        <p class="eyebrow">
-          <span>
-            {site.common.published} ·{" "}
-            {note.data.date.toLocaleDateString(
-              locale === "it" ? "it-IT" : "en-US",
-              { year: "numeric", month: "long", day: "numeric" },
-            )}
-          </span>
-        </p>
+        <p class="eyebrow"><span>{site.common.published} · {formattedDate}</span></p>
         <h1>{note.data.title}</h1>
         <p class="page-intro">{note.data.description}</p>
       </header>
-      <div class="article-tags tag-list">
-        {note.data.tags.map((tag: string) => (
-          <span>{tag}</span>
-        ))}
+      <div class="article-utility">
+        <span>{locale === 'it' ? 'NEL TACCUINO' : 'IN THE NOTEBOOK'}</span>
+        <div class="article-tags tag-list">{note.data.tags.map((tag: string) => <span>{tag}</span>)}</div>
       </div>
-      <div class="prose">
-        <Content />
+      <div class="article-layout">
+        <aside class="article-margin">
+          <span>{locale === 'it' ? 'PUBBLICATO' : 'PUBLISHED'}</span>
+          <p>{formattedDate}</p>
+          <a class="text-link" href={routeFor(locale, 'notes')}>{locale === 'it' ? 'Tutti gli appunti' : 'All notes'}<span aria-hidden="true">↗</span></a>
+        </aside>
+        <div class="prose"><Content /></div>
       </div>
-      <a class="text-link article-back" href={routeFor(locale, "notes")}>
-        <span>{site.common.backToNotes}</span>
-        <span aria-hidden="true">↖</span>
-      </a>
+      <div class="article-end">
+        <span>{locale === 'it' ? 'FINE DELL’APPUNTO' : 'END OF NOTE'}</span>
+        <a class="text-link" href={routeFor(locale, 'notes')}><span>{site.common.backToNotes}</span><span aria-hidden="true">↖</span></a>
+      </div>
     </article>
   </main>
 </SiteLayout>

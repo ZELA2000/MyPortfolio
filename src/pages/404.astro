@@ -1,8 +1,9 @@
 ---
-import SiteLayout from "../components/SiteLayout.astro";
-import { content, routeFor } from "../data/routes.js";
+import SiteLayout from '../components/SiteLayout.astro';
+import { content, routeFor } from '../data/routes.js';
 
 const site = content.it;
+---
 ---
 
 <SiteLayout
@@ -14,11 +15,9 @@ const site = content.it;
   indexable={false}
 >
   <main id="main-content" tabindex="-1" class="not-found section-wrap">
-    <p class="eyebrow">404 · {site.common.notFound}</p>
+    <p class="eyebrow"><span>ERRORE / 404</span></p>
     <h1>{site.common.notFound}</h1>
-    <a class="button button-dark" href={routeFor("it", "home")}>
-      {site.common.goHome}
-      <span aria-hidden="true">↗</span>
-    </a>
+    <p>La pagina che cerchi non è disponibile o è stata spostata.</p>
+    <a class="button button-dark" href={routeFor('it', 'home')}>{site.common.goHome}<span aria-hidden="true">↗</span></a>
   </main>
 </SiteLayout>

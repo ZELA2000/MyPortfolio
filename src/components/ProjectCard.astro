@@ -1,51 +1,33 @@
 ---
-import { content } from "../data/routes";
-import type { CollectionEntry } from "astro:content";
-import type { Locale } from "../data/routes";
+import { content } from '../data/routes';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../data/routes';
 
 interface Props {
-  project: CollectionEntry<"projects">;
+  project: CollectionEntry<'projects'>;
   locale: Locale;
 }
 
 const { project, locale }: Props = Astro.props;
 const copy = content[locale];
-const path =
-  locale === "en"
-    ? `/en/projects/${project.data.routeSlug}/`
-    : `/progetti/${project.data.routeSlug}/`;
+const path = locale === 'en'
+  ? `/en/projects/${project.data.routeSlug}/`
+  : `/progetti/${project.data.routeSlug}/`;
 ---
 
 <article class="project-card">
-  <a
-    class="project-image"
-    href={path}
-    aria-label={`${copy.common.readMore}: ${project.data.title}`}
-  >
-    <img
-      src={project.data.image}
-      alt={project.data.imageAlt}
-      loading="lazy"
-      width="1200"
-      height="800"
-    />
-    <span class="project-image-number">
-      {String(project.data.order).padStart(2, "0")}
+  <a class="project-image" href={path} aria-label={`${copy.common.readMore}: ${project.data.title}`}>
+    <span class="project-cover-art" aria-hidden="true">
+      <span class="project-cover-index">{String(project.data.order).padStart(2, '0')}</span>
+      <span class="project-cover-type">{project.data.category}</span>
     </span>
-    <span class="project-image-arrow" aria-hidden="true">
-      ↗
-    </span>
+    <span class="project-image-arrow" aria-hidden="true">↗</span>
   </a>
   <div class="project-info">
-    <p class="project-type">{project.data.category}</p>
-    <h3>
-      <a href={path}>{project.data.title}</a>
-    </h3>
+    <h3><a href={path}>{project.data.title}</a></h3>
     <p class="project-description">{project.data.description}</p>
-    <div class="tag-list">
-      {project.data.tags.map((tag) => (
-        <span>{tag}</span>
-      ))}
+    <div class="tag-list" aria-label={locale === 'it' ? 'Tecnologie e temi' : 'Tools and topics'}>
+      {project.data.tags.map((tag) => <span>{tag}</span>)}
     </div>
   </div>
 </article>

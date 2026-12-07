@@ -3,7 +3,7 @@ locale: en
 routeSlug: my-path-into-networking
 translationSlug: il-mio-percorso-verso-il-networking
 title: My path into networking
-description: Why I'm shifting my focus from IT Specialist work toward Network Engineering and which topics I want to explore.
+description: From documented IT services experience towards networking, with my starting point and the topics I want to explore.
 date: 2026-12-06
 tags:
   - Networking
@@ -11,14 +11,14 @@ tags:
 draft: false
 ---
 
-## Where I'm starting
+## Where I’m starting
 
-I currently work as an IT Specialist. I want to build on that foundation, better understand how systems and services communicate, and direct my next career step toward networks.
+My documented experience in IT services, technical support and networking is the starting point for directing my next professional step towards networking. My role at BF S.p.A., which began in September 2026, is listed without attributing duties that have not been stated.
 
-## What I want to explore
+## Topics to explore
 
-My learning focus includes TCP/IP, subnetting, VLANs, routing and switching, along with DNS, DHCP, VPNs, firewalls and troubleshooting. These are topics to study and practise, not skills I claim to have already mastered.
+I want to explore network communications, routing, VLANs and network security, as well as TCP/IP, subnetting, switching, DNS, DHCP, VPNs, firewalls and troubleshooting. I treat these as study topics, distinct from operational work already documented.
 
-## Documenting the path
+## Keeping track
 
-I'll collect notes, labs and projects here as I progress. When I publish technical content, I want to make clear what I've tested in practice and which sources helped me.
+I’ll collect notes, labs and projects here as the path develops. In technical posts, I’ll distinguish practical checks from information drawn from the sources I consult.

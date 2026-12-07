@@ -22,12 +22,13 @@ const italianPath = locale === 'it' ? currentPath : otherPath;
 const englishPath = locale === 'en' ? currentPath : otherPath;
 ---
 
-<header class="topbar">
+<header class="masthead">
   <a class="skip-link" href="#main-content">
     {locale === 'it' ? 'Salta al contenuto' : 'Skip to content'}
   </a>
-  <a class="wordmark" href={routeFor(locale, 'home')} aria-label={`${site.profile.name}, ${site.common.home}`}>
-    <span class="wordmark-mark">Z</span><span>ZELA<span class="wordmark-light">2000</span></span>
+  <a class="brand" href={routeFor(locale, 'home')} aria-label={`${site.profile.name}, ${site.common.home}`}>
+    <span class="brand-mark" aria-hidden="true">GB</span>
+    <span class="brand-name">{site.profile.name}<small>{site.profile.role} · {site.profile.location}</small></span>
   </a>
   <nav class="main-nav" aria-label={locale === 'it' ? 'Navigazione principale' : 'Main navigation'}>
     {navigationKeys.map((key) => (

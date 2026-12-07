@@ -1,4 +1,6 @@
 ---
+import { existsSync, statSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import '../style.css';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -24,15 +26,50 @@ const {
   description,
   canonicalPath = routeFor(locale, pageKey),
   alternatePaths = { it: routeFor('it', pageKey), en: routeFor('en', pageKey) },
-  image = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+  image,
   schema,
   breadcrumbs = [],
   indexable = true
 }: Props = Astro.props;
 
 const site = content[locale];
-const canonicalUrl = new URL(canonicalPath, Astro.site).href;
-const absoluteImage = image.startsWith('http') ? image : new URL(image, Astro.site).href;
+const siteUrl = new URL(Astro.site);
+const canonical = new URL(canonicalPath, siteUrl);
+if (canonical.origin !== siteUrl.origin) {
+  canonical.href = new URL(routeFor(locale, pageKey), siteUrl).href;
+}
+if (canonical.pathname !== '/' && !/\.[^/]+$/.test(canonical.pathname) && !canonical.pathname.endsWith('/')) {
+  canonical.pathname += '/';
+}
+canonical.search = '';
+canonical.hash = '';
+const canonicalUrl = canonical.href;
+const isCollectionArticle =
+  (pageKey === 'projects' || pageKey === 'notes') &&
+  canonical.pathname !== new URL(routeFor(locale, pageKey), siteUrl).pathname;
+const hasUntranslatedFallback =
+  isCollectionArticle &&
+  alternatePaths !== undefined &&
+  (alternatePaths.it === routeFor('it', pageKey) || alternatePaths.en === routeFor('en', pageKey));
+const hasLocalizedAlternates = indexable && Boolean(alternatePaths) && !hasUntranslatedFallback;
+const publicDirectory = resolve(process.cwd(), 'public');
+const localPublicImage = (value: unknown): string | undefined => {
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return undefined;
+
+  try {
+    const imageUrl = new URL(value, Astro.site);
+    if (imageUrl.origin !== new URL(Astro.site).origin || !/\.(avif|gif|jpe?g|png|webp)$/i.test(imageUrl.pathname)) return undefined;
+
+    const imagePath = resolve(publicDirectory, `.${decodeURIComponent(imageUrl.pathname)}`);
+    const pathFromPublic = relative(publicDirectory, imagePath);
+    if (pathFromPublic.startsWith('..') || !existsSync(imagePath) || !statSync(imagePath).isFile()) return undefined;
+
+    return imageUrl.href;
+  } catch {
+    return undefined;
+  }
+};
+const absoluteImage = localPublicImage(image);
 const personId = `${new URL('/', Astro.site).href}#person`;
 const websiteId = `${new URL('/', Astro.site).href}#website`;
 const socialProfiles = [site.profile.github, site.profile.linkedin, site.profile.instagram].filter(Boolean);
@@ -60,6 +97,12 @@ const profilePageSchema = pageKey === 'about' ? {
   isPartOf: { '@id': websiteId },
   mainEntity: { '@id': personId }
 } : undefined;
+const pageSchema = schema ? { ...schema } : undefined;
+if (pageSchema && 'image' in pageSchema) {
+  const schemaImage = localPublicImage(pageSchema.image);
+  if (schemaImage) pageSchema.image = schemaImage;
+  else delete pageSchema.image;
+}
 const graph = [
   {
     '@type': 'WebSite',
@@ -70,7 +113,7 @@ const graph = [
   },
   ...(pageKey === 'home' || pageKey === 'about' ? [personSchema] : []),
   ...(profilePageSchema ? [profilePageSchema] : []),
-  ...(schema ? [schema] : []),
+  ...(pageSchema ? [pageSchema] : []),
   ...(breadcrumbs.length > 1 ? [{
     '@type': 'BreadcrumbList',
     itemListElement: breadcrumbs.map((item, index) => ({
@@ -94,8 +137,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="description" content={description} />
     <meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
     <link rel="canonical" href={canonicalUrl} />
-    {indexable && alternatePaths && <link rel="alternate" hreflang="it" href={new URL(alternatePaths.it, Astro.site).href} />}
-    {indexable && alternatePaths && <link rel="alternate" hreflang="en" href={new URL(alternatePaths.en, Astro.site).href} />}
+    {hasLocalizedAlternates && alternatePaths && <link rel="alternate" hreflang="it" href={new URL(alternatePaths.it, siteUrl).href} />}
+    {hasLocalizedAlternates && alternatePaths && <link rel="alternate" hreflang="en" href={new URL(alternatePaths.en, siteUrl).href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -103,19 +146,19 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={schema?.['@type'] === 'BlogPosting' ? 'article' : 'website'} />
     <meta property="og:site_name" content="Gabriele Bovina" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={locale === 'it' ? 'it_IT' : 'en_US'} />
-    {alternatePaths && <meta property="og:locale:alternate" content={locale === 'it' ? 'en_US' : 'it_IT'} />}
-    <meta property="og:image" content={absoluteImage} />
-    <meta property="og:image:alt" content={locale === 'it' ? 'Portfolio di Gabriele Bovina, IT Specialist' : 'Portfolio of Gabriele Bovina, IT Specialist'} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {hasLocalizedAlternates && <meta property="og:locale:alternate" content={locale === 'it' ? 'en_US' : 'it_IT'} />}
+    {absoluteImage && <meta property="og:image" content={absoluteImage} />}
+    {absoluteImage && <meta property="og:image:alt" content={locale === 'it' ? 'Portfolio di Gabriele Bovina, IT Specialist' : 'Portfolio of Gabriele Bovina, IT Specialist'} />}
+    <meta name="twitter:card" content={absoluteImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={absoluteImage} />
+    {absoluteImage && <meta name="twitter:image" content={absoluteImage} />}
     <title>{title}</title>
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
