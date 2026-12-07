@@ -4,16 +4,28 @@ import { content, routeFor, type Locale, type NavigationKey, type RouteKey } fro
 interface Props {
   locale: Locale;
   pageKey: RouteKey;
-  alternatePath: string;
+  alternatePath?: string;
 }
 
 const { locale, pageKey, alternatePath }: Props = Astro.props;
 const site = content[locale];
 const navigationKeys: NavigationKey[] = ['about', 'path', 'projects', 'notes', 'behind', 'contact'];
 const otherLocale = locale === 'it' ? 'en' : 'it';
+const currentPath = pageKey === 'home' ? routeFor(locale, 'home') : Astro.url.pathname;
+const alternateTarget = alternatePath ?? routeFor(otherLocale, pageKey);
+const isUntranslatedDetail =
+  pageKey !== 'home' &&
+  currentPath !== routeFor(locale, pageKey) &&
+  alternateTarget === routeFor(otherLocale, pageKey);
+const otherPath = isUntranslatedDetail ? routeFor(otherLocale, 'home') : alternateTarget;
+const italianPath = locale === 'it' ? currentPath : otherPath;
+const englishPath = locale === 'en' ? currentPath : otherPath;
 ---
 
 <header class="topbar">
+  <a class="skip-link" href="#main-content">
+    {locale === 'it' ? 'Salta al contenuto' : 'Skip to content'}
+  </a>
   <a class="wordmark" href={routeFor(locale, 'home')} aria-label={`${site.profile.name}, ${site.common.home}`}>
     <span class="wordmark-mark">Z</span><span>ZELA<span class="wordmark-light">2000</span></span>
   </a>
@@ -24,9 +36,9 @@ const otherLocale = locale === 'it' ? 'en' : 'it';
       </a>
     ))}
   </nav>
-  <div class="language-switch" aria-label={locale === 'it' ? 'Cambia lingua' : 'Change language'}>
-    <a href={routeFor(locale, 'home')} aria-current={locale === 'it' ? 'page' : undefined}>IT</a>
+  <nav class="language-switch" aria-label={locale === 'it' ? 'Cambia lingua' : 'Change language'}>
+    <a href={italianPath} hreflang="it" aria-current={locale === 'it' ? 'page' : undefined}>IT</a>
     <span aria-hidden="true">/</span>
-    <a href={alternatePath ?? routeFor(otherLocale, 'home')} hreflang={otherLocale} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-  </div>
+    <a href={englishPath} hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+  </nav>
 </header>

@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
 import ContentPage from "../components/ContentPage.astro";
 import { content, alternateRoutes, type PageKey } from "../data/routes";
 
@@ -17,19 +16,16 @@ interface Props {
 }
 
 const { pageKey }: Props = Astro.props;
-const validPageKey = pageKey as PageKey;
-const allProjects = (await getCollection(
-  "projects",
-)) as CollectionEntry<"projects">[];
-const allNotes = (await getCollection("notes")) as CollectionEntry<"notes">[];
+const allProjects = await getCollection("projects");
+const allNotes = await getCollection("notes");
 const projectEntries =
-  validPageKey === "projects"
+  pageKey === "projects"
     ? allProjects
         .filter((entry) => entry.data.locale === "it")
         .sort((a, b) => a.data.order - b.data.order)
     : [];
 const noteEntries =
-  validPageKey === "notes"
+  pageKey === "notes"
     ? allNotes
         .filter((entry) => entry.data.locale === "it" && !entry.data.draft)
         .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -38,8 +34,8 @@ const noteEntries =
 
 <ContentPage
   locale="it"
-  pageKey={validPageKey}
+  pageKey={pageKey}
   projectEntries={projectEntries}
   noteEntries={noteEntries}
-  alternatePaths={alternateRoutes(validPageKey)}
+  alternatePaths={alternateRoutes(pageKey)}
 />

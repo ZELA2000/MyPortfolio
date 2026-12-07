@@ -10,9 +10,139 @@
     "github": "https://github.com/ZELA2000",
     "linkedin": "https://www.linkedin.com/in/gabrielebovina",
     "instagram": "https://www.instagram.com/bovinagabriele",
-    "experience": [],
-    "education": [],
-    "certifications": []
+    "summary": "I’m studying Computer Science at the University of Ferrara and have gained hands-on experience in business IT support, troubleshooting and networking. My goal is to grow into a Network Engineer role.",
+    "experience": [
+      {
+        "title": "IT Systems Administrator and Support",
+        "organization": "Computer Cash Ferrara S.r.l.",
+        "location": "Ferrara",
+        "period": "15 July 2025 – 13 July 2026",
+        "description": "Fixed-term employment.",
+        "highlights": [
+          "Configured, maintained and troubleshot PCs, networks and peripherals.",
+          "Installed and set up software, operating systems and digital services.",
+          "Provided remote and on-site B2B support for business infrastructure.",
+          "Monitored and optimised IT infrastructure and processes."
+        ]
+      },
+      {
+        "title": "IT Support · school-to-work exchange",
+        "organization": "ITCARE S.r.l.",
+        "location": "Ferrara",
+        "period": "22 January – 9 February 2024",
+        "highlights": [
+          "Configured PCs and Microsoft 365 user accounts.",
+          "Studied Proxmox."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": "Bachelor’s degree in Computer Science",
+        "organization": "University of Ferrara",
+        "location": "Ferrara",
+        "period": "From 1 September 2025",
+        "description": "Currently in progress.",
+        "highlights": [
+          "Computer science and programming.",
+          "Discrete mathematics and algebraic structures.",
+          "Computer architecture and operating systems.",
+          "English language proficiency requirement."
+        ]
+      },
+      {
+        "title": "Upper secondary school diploma · Information Technology and Telecommunications, Computer Science track",
+        "organization": "IIS N. Copernico – A. Carpeggiani",
+        "location": "Ferrara",
+        "period": "25 September 2020 – 6 June 2025",
+        "description": "Final grade: 84."
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Workplace Safety – High Risk",
+        "issuer": "Istituto Istruzione Superiore N. Copernico – A. Carpeggiani",
+        "date": "20 January 2024",
+        "description": "In-person training."
+      },
+      {
+        "title": "Safety course",
+        "issuer": "Istituto Istruzione Superiore N. Copernico – A. Carpeggiani",
+        "date": "13 February 2023",
+        "description": "Online training."
+      }
+    ],
+    "skillGroups": [
+      {
+        "category": "Programming",
+        "skills": [
+          { "name": "C" },
+          { "name": "JavaScript" },
+          { "name": "Python · Machine Learning" },
+          { "name": "Java", "level": "Beginner" }
+        ]
+      },
+      {
+        "category": "Systems and networking",
+        "skills": [
+          { "name": "VPN" },
+          { "name": "Trend Micro" },
+          { "name": "Cloud PBX / VoIP" },
+          { "name": "Office and Windows troubleshooting" },
+          { "name": "Docker" },
+          { "name": "Microsoft 365 administration" },
+          { "name": "IT support" },
+          { "name": "Windows / Linux systems" },
+          { "name": "Proxmox" }
+        ]
+      },
+      {
+        "category": "Soft skills",
+        "skills": [
+          { "name": "Listening" },
+          { "name": "Communication" },
+          { "name": "Fast learning" }
+        ]
+      }
+    ],
+    "languages": [
+      { "name": "Italian", "level": "Native" },
+      {
+        "name": "English",
+        "level": "Cambridge B1",
+        "highlights": [
+          "Listening",
+          "Reading",
+          "Spoken production",
+          "Spoken interaction",
+          "Writing"
+        ]
+      }
+    ],
+    "volunteering": [
+      {
+        "title": "Children’s entertainer · summer camp",
+        "organization": "OrsaTour S.r.l.s.",
+        "period": "2–23 July 2023",
+        "highlights": [
+          "Welcomed children and provided direct support.",
+          "Organised activities."
+        ]
+      },
+      {
+        "title": "Volunteer",
+        "organization": "Vola nel Cuore ODV",
+        "location": "Ferrara",
+        "period": "13 November 2024 – 1 January 2026"
+      }
+    ],
+    "drivingLicense": [
+      {
+        "title": "Category B driving licence",
+        "date": "Issued 22 May 2025",
+        "description": "Expires 10 November 2035."
+      }
+    ]
   },
   "navigation": {
     "about": "About",
@@ -35,27 +165,27 @@
   },
   "home": {
     "title": "IT Specialist in Ferrara | Gabriele Bovina",
-    "description": "Portfolio of Gabriele Bovina, an IT Specialist in Ferrara on a path toward Network Engineering. Systems, infrastructure and networking.",
+    "description": "Gabriele Bovina documents hands-on IT support experience and a professional development path toward Network Engineering.",
     "kicker": "IT SPECIALIST · NEXT HOP: NETWORK ENGINEER",
-    "headline": "IT Specialist today.<br /><em>Network Engineer</em> next.",
-    "intro": "I work in IT and I'm steering my next chapter toward networking: networks, routing, switching and troubleshooting.",
+    "headline": "IT experience.<br /><em>Network Engineer</em> is the next step.",
+    "intro": "I have hands-on experience in IT operations—systems, networks and support—and continue to develop my path toward networking.",
     "primaryAction": "Explore my path",
     "secondaryAction": "Get in touch",
     "mapLabel": "CONCEPT MAP · EXPLORE THE NODES",
     "mapTitle": "NETWORK STUDY MAP",
     "routeHeading": "From systems<br />to <em>networks.</em>",
-    "routeIntro": "A path built on my current IT experience and the skills I want to develop.",
+    "routeIntro": "I build on my IT experience while developing specialist networking skills step by step.",
     "steps": [
       {
-        "label": "NOW",
+        "label": "EXPERIENCE",
         "title": "IT Specialist",
-        "description": "Systems, servers, virtualization and IT operations: the foundation for my next step.",
-        "state": "CURRENT FOUNDATION"
+        "description": "IT support, systems and networks: documented professional experience and a foundation for further development.",
+        "state": "DOCUMENTED EXPERIENCE"
       },
       {
         "label": "NEXT FOCUS",
         "title": "Networking",
-        "description": "Deepen my knowledge of TCP/IP, subnetting, VLANs, routing, switching and network troubleshooting.",
+        "description": "Development areas: TCP/IP, subnetting, VLANs, routing, switching and network troubleshooting.",
         "state": "IN PROGRESS"
       },
       {
@@ -66,42 +196,42 @@
       }
     ],
     "currentSkillsTitle": "The foundation today",
-    "currentSkillsDescription": "Systems and tools behind my current IT experience.",
+    "currentSkillsDescription": "Operational skills and tools that make up my current IT foundation.",
     "currentSkills": ["Linux", "Docker", "Nginx", "Proxmox", "Windows Server", "VMware", "Git", "Bash"],
     "networkSkillsTitle": "The next layer",
-    "networkSkillsDescription": "Topics to deepen on the path toward Network Engineering.",
+    "networkSkillsDescription": "Topics to study and develop, not presented as current operational skills.",
     "networkSkills": ["TCP/IP", "Subnetting", "VLAN", "Routing", "Switching", "DNS / DHCP", "VPN", "Firewall"],
     "projectsHeading": "Projects &<br /><em>side quests.</em>",
-    "projectsIntro": "Personal experiments across systems, code and design: the maker side of my journey.",
+    "projectsIntro": "Personal projects and labs across systems, code and design, documenting my practical approach to IT.",
     "notesHeading": "Notes from the <em>journey.</em>",
-    "notesIntro": "Concepts, experiments and lessons from exploring networks and infrastructure.",
+    "notesIntro": "Study notes, concepts and experiments collected as I explore networks and infrastructure.",
     "contactHeading": "Let's build<br /><em>meaningful</em> connections.",
-    "contactIntro": "I'm open to conversations, collaborations and opportunities across IT and networking."
+    "contactIntro": "Open to conversations, collaborations and professional opportunities in IT and, as I develop, networking."
   },
   "pages": {
     "about": {
       "slug": "about",
       "title": "About Gabriele Bovina | IT Specialist",
-      "description": "Meet Gabriele Bovina, an IT Specialist in Ferrara working with systems and infrastructure and moving toward Network Engineering.",
+      "description": "Gabriele Bovina's profile: hands-on IT support experience and a professional goal in Network Engineering.",
       "eyebrow": "ABOUT",
-      "heading": "A solid base. Networks are <em>what's next.</em>",
-      "intro": "I'm curious about what happens beneath the surface: how systems communicate, where traffic flows and what makes a network reliable.",
+      "heading": "IT experience. Networking is <em>what's next.</em>",
+      "intro": "I want to understand more about how systems communicate, how traffic moves and what contributes to network reliability.",
       "sections": [
-        { "title": "Where I'm starting", "body": "I currently work as an IT Specialist. My foundation is built around systems, servers, virtualization and IT operations: skills I want to carry forward as I grow into networking." },
-        { "title": "The next chapter", "body": "I want to deepen my understanding of networks and protocols, learn to read traffic flows and become more effective at troubleshooting. This portfolio documents projects, experiments and progress, distinguishing what I do today from what I'm still learning." }
+        { "title": "Professional experience · IT Specialist", "body": "I’m studying Computer Science at the University of Ferrara and have gained hands-on experience in business IT support, troubleshooting and networking. My experience and responsibilities are described in the sections below." },
+        { "title": "Goal · Network Engineering", "body": "I'm steering my path toward networks and protocols: I want to learn to read traffic flows and develop network troubleshooting skills. Projects, experiments and notes document that journey, distinguishing skills I have practised from topics I'm still learning." }
       ]
     },
     "path": {
       "slug": "network-path",
       "title": "Path to Network Engineering | Gabriele Bovina",
-      "description": "Gabriele Bovina's professional path from IT Specialist toward networking skills and a future Network Engineer role.",
+      "description": "Gabriele Bovina's path: IT experience, networking topics to develop and a goal of becoming a Network Engineer.",
       "eyebrow": "THE NEXT HOP",
       "heading": "From systems to <em>networking.</em>",
-      "intro": "A deliberate transition: build on current IT experience and develop specialist skills for reliable, secure networks.",
+      "intro": "My professional path builds on my IT experience and aims to develop specialist skills for reliable, secure networks.",
       "sections": [
-        { "title": "01 · Now: IT Specialist", "body": "Working with systems and services is the foundation of my current path. Understanding servers, operating systems and virtualised environments helps me see networking as part of a larger infrastructure." },
-        { "title": "02 · Learning focus: networking", "body": "Topics I want to develop include TCP/IP, subnetting, VLANs, routing, switching, DNS, DHCP, VPNs, firewalls and network troubleshooting." },
-        { "title": "03 · Goal: Network Engineer", "body": "My goal is to grow into a role where I can design, maintain and improve networks. I'll update this page with practical work and verified skills as I progress." }
+        { "title": "01 · Experience: IT Specialist", "body": "I have worked in IT support, PC and network administration, and business infrastructure support. This experience is my professional foundation for understanding networking as part of a broader infrastructure." },
+        { "title": "02 · Skills to develop: networking", "body": "I'm developing my knowledge of TCP/IP, subnetting, VLANs, routing, switching, DNS, DHCP, VPNs, firewalls and network troubleshooting. These are growth areas, distinct from the operational skills in my current IT foundation." },
+        { "title": "03 · Goal: Network Engineer", "body": "My professional goal is to grow into a Network Engineer role focused on designing, maintaining and improving networks. I'll update this page with practical work and verified skills as I progress." }
       ]
     },
     "projects": {
@@ -110,7 +240,7 @@
       "description": "Personal projects and labs by Gabriele Bovina across IT, web development, design and infrastructure.",
       "eyebrow": "SELECTED WORK",
       "heading": "Projects &<br /><em>side quests.</em>",
-      "intro": "Personal experiments across systems, code and design. Each project is described honestly, without unverified metrics or outcomes."
+      "intro": "Personal projects and labs across IT, web development, design and infrastructure. Entries describe the documented work without claiming unverified metrics or outcomes."
     },
     "notes": {
       "slug": "notes",
@@ -118,7 +248,7 @@
       "description": "Study notes, experiments and networking concepts from Gabriele Bovina's journey toward Network Engineering.",
       "eyebrow": "FIELD NOTES",
       "heading": "Notes from the <em>journey.</em>",
-      "intro": "Personal notes and practical explanations: what I'm learning, with context and sources where useful."
+      "intro": "Personal notes on what I'm learning, with practical explanations, context and sources where useful."
     },
     "behind": {
       "slug": "behind-the-scenes",
@@ -149,7 +279,7 @@
       "description": "Contact Gabriele Bovina for conversations, collaborations and opportunities in IT and networking.",
       "eyebrow": "CONTACT",
       "heading": "Let's talk networks and <em>possibilities.</em>",
-      "intro": "I'm open to conversations, collaborations and opportunities across IT and networking."
+      "intro": "I'm open to conversations, collaborations and professional opportunities in IT and, as I develop, networking."
     },
     "privacy": {
       "slug": "privacy",

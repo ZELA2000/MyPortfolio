@@ -11,11 +11,32 @@ export interface ProfileRecord {
   role?: string;
   name?: string;
   organization?: string;
+  location?: string;
   period?: string;
   issuer?: string;
   date?: string;
   description?: string;
+  highlights?: string[];
   url?: string;
+  skills?: string[];
+  level?: string;
+  credentialId?: string;
+}
+
+export interface SkillRecord {
+  name: string;
+  level?: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  skills: SkillRecord[];
+}
+
+export interface LanguageRecord {
+  name: string;
+  level?: string;
+  highlights?: string[];
 }
 
 export interface SitePage {
@@ -30,10 +51,23 @@ export interface SitePage {
   tree?: { path: string; description: string }[];
 }
 
-type SiteProfile = Omit<typeof itData.profile, 'experience' | 'education' | 'certifications'> & {
+type SiteProfile = Omit<
+  typeof itData.profile,
+  | 'experience'
+  | 'education'
+  | 'certifications'
+  | 'languages'
+  | 'skillGroups'
+  | 'volunteering'
+  | 'drivingLicense'
+> & {
   experience: ProfileRecord[];
   education: ProfileRecord[];
   certifications: ProfileRecord[];
+  skillGroups: SkillGroup[];
+  languages: LanguageRecord[];
+  volunteering: ProfileRecord[];
+  drivingLicense: ProfileRecord[];
 };
 
 export type SiteCopy = Omit<typeof itData, 'profile' | 'pages'> & {

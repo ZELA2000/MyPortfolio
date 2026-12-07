@@ -10,6 +10,9 @@ const { locale, labels }: Props = Astro.props;
 const readouts = locale === 'it'
   ? { router: 'ROUTER · traffico tra reti', switch: 'CORE SWITCH · LAN e VLAN', server: 'SERVER · servizi e segmenti', client: 'CLIENT · accesso alla rete' }
   : { router: 'ROUTER · traffic between networks', switch: 'CORE SWITCH · LANs and VLANs', server: 'SERVER · services and segments', client: 'CLIENT · network access' };
+const nodeLabels = locale === 'it'
+  ? { router: 'Router', switch: 'Switch core', server: 'Server', client: 'Client' }
+  : { router: 'Router', switch: 'Core switch', server: 'Server', client: 'Client' };
 ---
 
 <div class="hero-visual" data-network-map>
@@ -24,18 +27,18 @@ const readouts = locale === 'it'
   <span class="visual-index">{labels.mapTitle} · 01</span>
   <div class="visual-caption">
     <span class="caption-kicker">{labels.mapLabel}</span>
-    <span class="network-readout" aria-live="polite">{readouts.router}</span>
+    <span class="network-readout" aria-live="polite" aria-atomic="true">{readouts.router}</span>
   </div>
-  <button class="network-node node-router is-selected" type="button" data-network-node="router" aria-pressed="true" aria-label="Router">
+  <button class="network-node node-router is-selected" type="button" data-network-node="router" aria-pressed="true" aria-label={nodeLabels.router}>
     <span class="node-light"></span><span>ROUTER</span>
   </button>
-  <button class="network-node node-switch" type="button" data-network-node="switch" aria-pressed="false" aria-label="Core switch">
-    <span class="node-light"></span><span>CORE SWITCH</span>
+  <button class="network-node node-switch" type="button" data-network-node="switch" aria-pressed="false" aria-label={nodeLabels.switch}>
+    <span class="node-light"></span><span>{locale === 'it' ? 'SWITCH CORE' : 'CORE SWITCH'}</span>
   </button>
-  <button class="network-node node-server" type="button" data-network-node="server" aria-pressed="false" aria-label="Server">
+  <button class="network-node node-server" type="button" data-network-node="server" aria-pressed="false" aria-label={nodeLabels.server}>
     <span class="node-light"></span><span>SERVER</span>
   </button>
-  <button class="network-node node-client" type="button" data-network-node="client" aria-pressed="false" aria-label="Client">
+  <button class="network-node node-client" type="button" data-network-node="client" aria-pressed="false" aria-label={nodeLabels.client}>
     <span class="node-light"></span><span>CLIENT</span>
   </button>
 </div>

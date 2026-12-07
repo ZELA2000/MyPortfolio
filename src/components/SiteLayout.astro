@@ -33,29 +33,43 @@ const {
 const site = content[locale];
 const canonicalUrl = new URL(canonicalPath, Astro.site).href;
 const absoluteImage = image.startsWith('http') ? image : new URL(image, Astro.site).href;
-const socialProfiles = [site.profile.github, site.profile.linkedin, site.profile.instagram];
+const personId = `${new URL('/', Astro.site).href}#person`;
+const websiteId = `${new URL('/', Astro.site).href}#website`;
+const socialProfiles = [site.profile.github, site.profile.linkedin, site.profile.instagram].filter(Boolean);
 const personSchema = {
   '@type': 'Person',
-  '@id': `${new URL('/', Astro.site).href}#person`,
+  '@id': personId,
   name: site.profile.name,
   url: new URL('/', Astro.site).href,
   jobTitle: site.profile.role,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: site.profile.location,
-    addressCountry: locale === 'it' ? 'IT' : 'IT'
+    addressLocality: site.profile.location.split(',')[0].trim(),
+    addressCountry: 'IT'
   },
+  knowsAbout: site.home.currentSkills,
   sameAs: socialProfiles
 };
+const profilePageSchema = pageKey === 'about' ? {
+  '@type': 'ProfilePage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: locale,
+  isPartOf: { '@id': websiteId },
+  mainEntity: { '@id': personId }
+} : undefined;
 const graph = [
   {
     '@type': 'WebSite',
-    '@id': `${new URL('/', Astro.site).href}#website`,
+    '@id': websiteId,
     name: 'Gabriele Bovina',
     url: new URL('/', Astro.site).href,
     inLanguage: locale
   },
   ...(pageKey === 'home' || pageKey === 'about' ? [personSchema] : []),
+  ...(profilePageSchema ? [profilePageSchema] : []),
   ...(schema ? [schema] : []),
   ...(breadcrumbs.length > 1 ? [{
     '@type': 'BreadcrumbList',
@@ -80,8 +94,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="description" content={description} />
     <meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
     <link rel="canonical" href={canonicalUrl} />
-    {alternatePaths && <link rel="alternate" hreflang="it" href={new URL(alternatePaths.it, Astro.site).href} />}
-    {alternatePaths && <link rel="alternate" hreflang="en" href={new URL(alternatePaths.en, Astro.site).href} />}
+    {indexable && alternatePaths && <link rel="alternate" hreflang="it" href={new URL(alternatePaths.it, Astro.site).href} />}
+    {indexable && alternatePaths && <link rel="alternate" hreflang="en" href={new URL(alternatePaths.en, Astro.site).href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,6 +109,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={locale === 'it' ? 'it_IT' : 'en_US'} />
+    {alternatePaths && <meta property="og:locale:alternate" content={locale === 'it' ? 'en_US' : 'it_IT'} />}
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:image:alt" content={locale === 'it' ? 'Portfolio di Gabriele Bovina, IT Specialist' : 'Portfolio of Gabriele Bovina, IT Specialist'} />
     <meta name="twitter:card" content="summary_large_image" />

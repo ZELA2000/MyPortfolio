@@ -42,7 +42,7 @@ const notes = allNotes
   description={home.description}
   alternatePaths={alternateRoutes("home")}
 >
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow">
@@ -54,7 +54,7 @@ const notes = allNotes
         <div class="hero-actions">
           <a
             class="button button-accent"
-            href={`${routeFor(locale, "path")}#path`}
+            href={routeFor(locale, "path")}
           >
             <span>{home.primaryAction}</span>
             <span aria-hidden="true">↘</span>
@@ -66,14 +66,14 @@ const notes = allNotes
         </div>
         <div class="hero-meta">
           <span>
-            <span class="meta-label">{locale === "it" ? "ORA" : "NOW"}</span>{" "}
+            <span class="meta-label">{locale === "it" ? "RUOLO" : "ROLE"}</span>
             {site.profile.role}
           </span>
           <span>
             <span class="meta-label">
-              {locale === "it" ? "PROSSIMO HOP" : "NEXT HOP"}
+              {locale === "it" ? "OBIETTIVO" : "DIRECTION"}
             </span>{" "}
-            Networking
+            {site.profile.goal}
           </span>
         </div>
       </div>
@@ -86,50 +86,10 @@ const notes = allNotes
       </a>
     </section>
 
-    <section class="journey-section" id="path">
-      <div class="section-wrap journey-inner">
-        <div class="journey-heading" data-reveal>
-          <p class="eyebrow">
-            <span>01</span>
-            <span>{locale === "it" ? "IL PROSSIMO HOP" : "THE NEXT HOP"}</span>
-          </p>
-          <h2 set:html={home.routeHeading} />
-          <p>{home.routeIntro}</p>
-          <a class="text-link" href={routeFor(locale, "path")}>
-            <span>
-              {locale === "it"
-                ? "Leggi il percorso completo"
-                : "Read the full path"}
-            </span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="journey-track" data-reveal>
-          {home.steps.map((step, index) => (
-            <article
-              class:list={[
-                "journey-step",
-                index === 0 && "is-current",
-                index === 1 && "is-next",
-                index === 2 && "is-target",
-              ]}
-            >
-              <span class="journey-index">
-                <span class="journey-pulse"></span>0{index + 1} / {step.label}
-              </span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              <span class="journey-state">{step.state}</span>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section class="about section-wrap section-rule" id="about">
       <div class="section-heading" data-reveal>
         <p class="eyebrow">
-          <span>02</span>
+          <span>01</span>
           <span>{locale === "it" ? "IL MIO APPROCCIO" : "HOW I WORK"}</span>
         </p>
         <h2 set:html={site.pages.about.heading} />
@@ -146,38 +106,10 @@ const notes = allNotes
       </div>
     </section>
 
-    <section class="work-section" id="work">
-      <div class="section-wrap work-inner">
-        <div class="work-heading" data-reveal>
-          <div class="section-heading">
-            <p class="eyebrow">
-              <span>03</span>
-              <span>
-                {locale === "it" ? "OLTRE LA RETE" : "BEYOND THE NETWORK"}
-              </span>
-            </p>
-            <h2 set:html={home.projectsHeading} />
-          </div>
-          <p class="work-description">{home.projectsIntro}</p>
-        </div>
-        <div class="project-grid">
-          {projects.map((project) => (
-            <ProjectCard project={project} locale={locale} />
-          ))}
-        </div>
-        <div class="work-more">
-          <a class="text-link" href={routeFor(locale, "projects")}>
-            <span>{locale === "it" ? "Tutti i progetti" : "All projects"}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="toolkit section-wrap section-rule" id="toolkit">
       <div class="section-heading" data-reveal>
         <p class="eyebrow">
-          <span>04</span>
+          <span>02</span>
           <span>
             {locale === "it" ? "COMPETENZE & DIREZIONE" : "SKILLS & DIRECTION"}
           </span>
@@ -220,6 +152,74 @@ const notes = allNotes
             ))}
           </ul>
         </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-wrap work-inner">
+        <div class="work-heading" data-reveal>
+          <div class="section-heading">
+            <p class="eyebrow">
+              <span>03</span>
+              <span>
+                {locale === "it" ? "OLTRE LA RETE" : "BEYOND THE NETWORK"}
+              </span>
+            </p>
+            <h2 set:html={home.projectsHeading} />
+          </div>
+          <p class="work-description">{home.projectsIntro}</p>
+        </div>
+        <div class="project-grid">
+          {projects.map((project) => (
+            <ProjectCard project={project} locale={locale} />
+          ))}
+        </div>
+        <div class="work-more">
+          <a class="text-link" href={routeFor(locale, "projects")}>
+            <span>{locale === "it" ? "Tutti i progetti" : "All projects"}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section" id="path">
+      <div class="section-wrap journey-inner">
+        <div class="journey-heading" data-reveal>
+          <p class="eyebrow">
+            <span>04</span>
+            <span>{locale === "it" ? "IL PROSSIMO HOP" : "THE NEXT HOP"}</span>
+          </p>
+          <h2 set:html={home.routeHeading} />
+          <p>{home.routeIntro}</p>
+          <a class="text-link" href={routeFor(locale, "path")}>
+            <span>
+              {locale === "it"
+                ? "Leggi il percorso completo"
+                : "Read the full path"}
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="journey-track" data-reveal>
+          {home.steps.map((step, index) => (
+            <article
+              class:list={[
+                "journey-step",
+                index === 0 && "is-current",
+                index === 1 && "is-next",
+                index === 2 && "is-target",
+              ]}
+            >
+              <span class="journey-index">
+                <span class="journey-pulse"></span>0{index + 1} / {step.label}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              <span class="journey-state">{step.state}</span>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
