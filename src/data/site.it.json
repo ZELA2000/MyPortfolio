@@ -255,14 +255,14 @@
     "title": "IT Specialist Junior a Ferrara | Gabriele Bovina",
     "description": "Esperienza documentata nell’assistenza IT, studi informatici e un percorso professionale orientato al networking: il profilo di Gabriele Bovina.",
     "kicker": "IT SPECIALIST JUNIOR · DIREZIONE: NETWORKING",
-    "headline": "Una base nell’IT.<br />Il prossimo passo è <em>il networking.</em>",
-    "intro": "Ho maturato esperienza nei servizi IT, nel supporto tecnico e nelle reti; da settembre 2026 lavoro come IT Specialist Junior presso BF S.p.A. Qui raccolgo il percorso svolto e i temi da approfondire verso il Network Engineering.",
+    "headline": "Una base nell’IT.<br />Il percorso continua <em>nel networking.</em>",
+    "intro": "Ho maturato esperienza nei servizi IT, nel supporto tecnico e nelle reti; da settembre 2026 lavoro come IT Specialist Junior presso BF S.p.A. Qui raccolgo il percorso svolto verso il Network Engineering.",
     "primaryAction": "Segui il percorso",
     "secondaryAction": "Parliamone",
     "mapLabel": "PERCORSO · ESPERIENZA, STUDIO, OBIETTIVO",
     "mapTitle": "UN PERCORSO VERSO IL NETWORKING",
     "routeHeading": "Dall’IT<br />alle <em>reti.</em>",
-    "routeIntro": "L’esperienza IT è il punto di partenza; il networking è la direzione in cui voglio sviluppare competenze specifiche.",
+    "routeIntro": "L’esperienza IT è il punto di partenza; il networking definisce la direzione del mio percorso professionale.",
     "steps": [
       {
         "label": "ESPERIENZA",
@@ -271,10 +271,10 @@
         "state": "ESPERIENZA DOCUMENTATA"
       },
       {
-        "label": "PROSSIMO FOCUS",
+        "label": "FOCUS PROFESSIONALE",
         "title": "Networking",
-        "description": "Temi da approfondire: TCP/IP, subnetting, VLAN, routing, switching e troubleshooting di rete.",
-        "state": "DA APPROFONDIRE"
+        "description": "Il networking è il focus verso cui orientare l’esperienza IT, lo studio e i progetti.",
+        "state": "DIREZIONE PROFESSIONALE"
       },
       {
         "label": "OBIETTIVO",
@@ -286,8 +286,8 @@
     "currentSkillsTitle": "La base IT",
     "currentSkillsDescription": "Attività operative documentate nell’assistenza IT, nei servizi web, nelle reti e nella telefonia VoIP.",
     "currentSkills": ["Supporto IT", "Pannelli web/hosting", "Domini · hosting · database · SSL", "LAN/WLAN", "Yeastar VoIP", "Provisioning Yealink", "Configurazione PC e periferiche", "Troubleshooting", "Supporto remoto e on-site"],
-    "networkSkillsTitle": "Temi da approfondire",
-    "networkSkillsDescription": "Competenze e temi di rete elencati nel profilo e argomenti da approfondire, distinti dall’esperienza operativa.",
+    "networkSkillsTitle": "Ambiti di rete",
+    "networkSkillsDescription": "Argomenti di rete collegati allo studio e al profilo professionale, distinti dall’esperienza operativa.",
     "networkSkills": ["Comunicazioni di rete", "Network Traffic Analysis", "Routing", "VLAN", "Sicurezza delle reti", "TCP/IP", "Subnetting", "Switching"],
     "projectsHeading": "Progetti &<br /><em>laboratori.</em>",
     "projectsIntro": "Progetti documentati tra gestione di una community Minecraft, raccolta di materiali per il percorso universitario e sintesi vocale per centralini Yeastar.",
@@ -303,23 +303,23 @@
       "description": "Esperienza documentata nei servizi IT, studi in informatica e obiettivo professionale nel Network Engineering: il profilo di Gabriele Bovina.",
       "eyebrow": "PROFILO PROFESSIONALE",
       "heading": "Esperienza IT.<br />Una direzione: <em>le reti.</em>",
-      "intro": "Lavoro come IT Specialist Junior e ho maturato esperienza nei servizi IT, nel supporto a clienti e nelle reti. Studio Informatica e Artificial Intelligence; il networking resta la direzione professionale che voglio approfondire.",
+      "intro": "Lavoro come IT Specialist Junior e ho maturato esperienza nei servizi IT, nel supporto a clienti e nelle reti. Studio Informatica e Artificial Intelligence; il networking resta la direzione professionale che porto avanti.",
       "sections": [
         { "title": "Formazione e attività IT", "body": "Il mio percorso comprende studi di Informatica all’Università degli Studi di Ferrara e alla Pegaso, oltre a esperienze nell’assistenza IT, nei servizi web, nelle reti e nel supporto ai clienti. Sono riportati separatamente i ruoli svolti, la formazione e i temi di competenza." },
-        { "title": "Direzione professionale · Network Engineering", "body": "Voglio approfondire reti e protocolli, comprendere meglio i flussi di traffico e sviluppare competenze di troubleshooting di rete. Progetti, laboratori e appunti documentano questo percorso, separando ciò che ho già praticato dai temi che intendo esplorare." }
+        { "title": "Direzione professionale · Network Engineering", "body": "Reti e protocolli sono il focus del percorso professionale. Progetti, laboratori e appunti documentano esperienze e approfondimenti lungo questa direzione." }
       ]
     },
     "path": {
       "slug": "percorso-network",
       "title": "Percorso verso Network Engineering | Gabriele Bovina",
-      "description": "Esperienze nei servizi IT, temi di networking da approfondire e obiettivo professionale Network Engineer: il percorso di Gabriele Bovina.",
+      "description": "Esperienze nei servizi IT, focus sul networking e obiettivo professionale Network Engineer: il percorso di Gabriele Bovina.",
       "eyebrow": "IL PROSSIMO PASSO",
       "heading": "Dall’esperienza IT al <em>networking.</em>",
-      "intro": "Le esperienze nei servizi IT, nel supporto tecnico e nelle reti costituiscono il punto di partenza; voglio approfondire il networking e sviluppare competenze specifiche.",
+      "intro": "Le esperienze nei servizi IT, nel supporto tecnico e nelle reti costituiscono il punto di partenza; il networking orienta il percorso verso il Network Engineering.",
       "sections": [
         { "title": "01 · Esperienza IT", "body": "Ho svolto attività di supporto e consulenza IT per clienti business e privati, con interventi remoti e on-site, configurazione di PC e reti LAN/WLAN e supporto a servizi web e VoIP. Il mio attuale ruolo presso BF S.p.A. è documentato senza attribuirgli mansioni non dichiarate." },
-        { "title": "02 · Temi di networking", "body": "Tra gli argomenti che voglio approfondire ci sono TCP/IP, subnetting, VLAN, routing, switching, DNS, DHCP, VPN, firewall e troubleshooting di rete. Li considero aree di studio, distinte dalle competenze operative della mia base IT." },
-        { "title": "03 · Obiettivo: Network Engineer", "body": "Il mio obiettivo è crescere verso un ruolo di Network Engineer e contribuire alla progettazione, manutenzione e al miglioramento delle reti. Qui raccolgo attività e competenze man mano che diventano documentabili." }
+        { "title": "02 · Focus networking", "body": "Il networking è il focus del percorso verso il Network Engineering, collegato alle attività svolte in ambito IT e allo studio dei sistemi di rete." },
+        { "title": "03 · Obiettivo: Network Engineer", "body": "Il mio obiettivo è crescere verso un ruolo di Network Engineer e contribuire alla progettazione, manutenzione e al miglioramento delle reti." }
       ]
     },
     "projects": {

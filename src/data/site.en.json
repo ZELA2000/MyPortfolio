@@ -255,14 +255,14 @@
     "title": "IT Specialist Junior in Ferrara | Gabriele Bovina",
     "description": "Documented IT support experience, computer science studies and a professional path towards networking: the profile of Gabriele Bovina.",
     "kicker": "IT SPECIALIST JUNIOR · DIRECTION: NETWORKING",
-    "headline": "A foundation in IT.<br />Next step: <em>networking.</em>",
-    "intro": "I have gained experience in IT services, technical support and networking; since September 2026 I have worked as an IT Specialist Junior at BF S.p.A. Here I bring together my experience and topics to explore towards Network Engineering.",
+    "headline": "A foundation in IT.<br />My path continues in <em>networking.</em>",
+    "intro": "I have gained experience in IT services, technical support and networking; since September 2026 I have worked as an IT Specialist Junior at BF S.p.A. Here I bring together my professional path towards Network Engineering.",
     "primaryAction": "Explore my path",
     "secondaryAction": "Get in touch",
     "mapLabel": "PATH · EXPERIENCE, STUDY, GOAL",
     "mapTitle": "A PATH TOWARDS NETWORKING",
     "routeHeading": "From IT<br />to <em>networks.</em>",
-    "routeIntro": "IT experience is my starting point; networking is where I want to develop more specialist skills.",
+    "routeIntro": "IT experience is my starting point; networking defines the direction of my professional path.",
     "steps": [
       {
         "label": "EXPERIENCE",
@@ -271,10 +271,10 @@
         "state": "DOCUMENTED EXPERIENCE"
       },
       {
-        "label": "NEXT FOCUS",
+        "label": "PROFESSIONAL FOCUS",
         "title": "Networking",
-        "description": "Topics to explore: TCP/IP, subnetting, VLANs, routing, switching and network troubleshooting.",
-        "state": "TO EXPLORE"
+        "description": "Networking is the focus for connecting my IT experience, studies and projects.",
+        "state": "PROFESSIONAL DIRECTION"
       },
       {
         "label": "GOAL",
@@ -286,8 +286,8 @@
     "currentSkillsTitle": "IT foundations",
     "currentSkillsDescription": "Documented operational work in IT support, web services, networking and VoIP telephony.",
     "currentSkills": ["IT support", "Web/hosting panels", "Domains · hosting · databases · SSL", "LAN/WLAN", "Yeastar VoIP", "Yealink provisioning", "PC and peripheral configuration", "Troubleshooting", "Remote and on-site support"],
-    "networkSkillsTitle": "Topics to explore",
-    "networkSkillsDescription": "Networking skills and topics listed in my profile, alongside subjects to explore, distinct from operational experience.",
+    "networkSkillsTitle": "Networking areas",
+    "networkSkillsDescription": "Networking topics linked to my studies and professional profile, distinct from operational experience.",
     "networkSkills": ["Network communications", "Network Traffic Analysis", "Routing", "VLANs", "Network security", "TCP/IP", "Subnetting", "Switching"],
     "projectsHeading": "Projects &<br /><em>labs.</em>",
     "projectsIntro": "Documented projects covering management of a Minecraft community, a collection of materials for university studies and text-to-speech for Yeastar PBX systems.",
@@ -303,23 +303,23 @@
       "description": "Documented IT services experience, computer science studies and a professional goal in Network Engineering: Gabriele Bovina’s profile.",
       "eyebrow": "PROFESSIONAL PROFILE",
       "heading": "IT experience.<br /><em>A direction: networks.</em>",
-      "intro": "I work as an IT Specialist Junior and have experience in IT services, client support and networks. I study Computer Science and Artificial Intelligence; networking remains the professional direction I want to explore.",
+      "intro": "I work as an IT Specialist Junior and have experience in IT services, client support and networks. I study Computer Science and Artificial Intelligence; networking remains the professional direction I am pursuing.",
       "sections": [
         { "title": "Education and IT work", "body": "My background includes Computer Science studies at the University of Ferrara and Pegaso, as well as work in IT support, web services, networking and client assistance. Roles, education and areas of knowledge are listed separately." },
-        { "title": "Professional direction · Network Engineering", "body": "I want to explore networks and protocols in greater depth, better understand traffic flows and develop network troubleshooting skills. Projects, labs and notes document this path, separating what I have practised from the topics I plan to explore." }
+        { "title": "Professional direction · Network Engineering", "body": "Networks and protocols are the focus of my professional path. Projects, labs and notes document my experience and study along this direction." }
       ]
     },
     "path": {
       "slug": "network-path",
       "title": "Path to Network Engineering | Gabriele Bovina",
-      "description": "IT services experience, networking topics to explore and a professional goal of becoming a Network Engineer: Gabriele Bovina’s path.",
+      "description": "IT services experience, a networking focus and the professional goal of becoming a Network Engineer: Gabriele Bovina’s path.",
       "eyebrow": "THE NEXT STEP",
       "heading": "From IT experience to <em>networking.</em>",
-      "intro": "My experience in IT services, technical support and networking is the starting point; I want to explore networking further and develop specialist skills.",
+      "intro": "My experience in IT services, technical support and networking is the starting point; networking directs my path towards Network Engineering.",
       "sections": [
         { "title": "01 · IT experience", "body": "I have provided IT support and advice to business and private clients, remotely and on-site, configured PCs and LAN/WLAN, and supported web and VoIP services. My current role at BF S.p.A. is listed without attributing duties that have not been stated." },
-        { "title": "02 · Networking topics", "body": "Topics I want to explore include TCP/IP, subnetting, VLANs, routing, switching, DNS, DHCP, VPNs, firewalls and network troubleshooting. I treat these as areas of study, distinct from the operational skills in my IT foundation." },
-        { "title": "03 · Goal: Network Engineer", "body": "My goal is to grow into a Network Engineer role and contribute to the design, maintenance and improvement of networks. I’ll add practical work and skills here as they become documentable." }
+        { "title": "02 · Networking focus", "body": "Networking is the focus of my path towards Network Engineering, connected to my IT work and studies of network systems." },
+        { "title": "03 · Goal: Network Engineer", "body": "My goal is to grow into a Network Engineer role and contribute to the design, maintenance and improvement of networks." }
       ]
     },
     "projects": {

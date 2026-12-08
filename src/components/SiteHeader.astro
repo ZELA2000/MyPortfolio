@@ -9,7 +9,8 @@ interface Props {
 
 const { locale, pageKey, alternatePath }: Props = Astro.props;
 const site = content[locale];
-const navigationKeys: NavigationKey[] = ['about', 'path', 'projects', 'notes', 'behind', 'contact'];
+const primaryNavigation: NavigationKey[] = ['about', 'path', 'projects'];
+const secondaryNavigation: NavigationKey[] = ['notes', 'behind', 'contact'];
 const otherLocale = locale === 'it' ? 'en' : 'it';
 const currentPath = pageKey === 'home' ? routeFor(locale, 'home') : Astro.url.pathname;
 const alternateTarget = alternatePath ?? routeFor(otherLocale, pageKey);
@@ -31,15 +32,43 @@ const englishPath = locale === 'en' ? currentPath : otherPath;
     <span class="brand-name">{site.profile.name}<small>{site.profile.role} · {site.profile.location}</small></span>
   </a>
   <nav class="main-nav" aria-label={locale === 'it' ? 'Navigazione principale' : 'Main navigation'}>
-    {navigationKeys.map((key) => (
-      <a href={routeFor(locale, key)} aria-current={pageKey === key ? 'page' : undefined}>
-        {site.navigation[key]}
-      </a>
-    ))}
+    <div class="main-nav-primary">
+      {primaryNavigation.map((key) => (
+        <a href={routeFor(locale, key)} aria-current={pageKey === key ? 'page' : undefined}>
+          {site.navigation[key]}
+        </a>
+      ))}
+    </div>
+    <div class="main-nav-secondary">
+      {secondaryNavigation.map((key) => (
+        <a href={routeFor(locale, key)} aria-current={pageKey === key ? 'page' : undefined}>
+          {site.navigation[key]}
+        </a>
+      ))}
+    </div>
   </nav>
-  <nav class="language-switch" aria-label={locale === 'it' ? 'Cambia lingua' : 'Change language'}>
-    <a href={italianPath} hreflang="it" aria-current={locale === 'it' ? 'page' : undefined}>IT</a>
-    <span aria-hidden="true">/</span>
-    <a href={englishPath} hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-  </nav>
+  <div class="header-actions">
+    <a
+      class="header-cv"
+      href={locale === 'it' ? '/files/gabriele-bovina-cv-it.pdf' : '/files/gabriele-bovina-cv-en.pdf'}
+      download={locale === 'it' ? 'gabriele-bovina-cv-it.pdf' : 'gabriele-bovina-cv-en.pdf'}
+      aria-label={locale === 'it' ? 'Scarica il CV in PDF' : 'Download CV as PDF'}
+    >
+      {locale === 'it' ? 'Scarica CV' : 'Download CV'}
+      <span aria-hidden="true">↓</span>
+    </a>
+    <nav class="language-switch" aria-label={locale === 'it' ? 'Cambia lingua' : 'Change language'}>
+      <a href={italianPath} hreflang="it" aria-current={locale === 'it' ? 'page' : undefined}>IT</a>
+      <span aria-hidden="true">/</span>
+      <a href={englishPath} hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+    </nav>
+    <label class="theme-control">
+      <span class="visually-hidden">{locale === 'it' ? 'Tema' : 'Theme'}</span>
+      <select data-theme-select aria-label={locale === 'it' ? 'Tema' : 'Theme'}>
+        <option value="system">{locale === 'it' ? 'Sistema' : 'System'}</option>
+        <option value="light">{locale === 'it' ? 'Chiaro' : 'Light'}</option>
+        <option value="dark">{locale === 'it' ? 'Scuro' : 'Dark'}</option>
+      </select>
+    </label>
+  </div>
 </header>

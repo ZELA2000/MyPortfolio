@@ -84,21 +84,21 @@ const nodeLabels = locale === 'it'
         context.beginPath();
         context.moveTo(x1, y1);
         context.lineTo(x2, y2);
-        context.strokeStyle = 'rgba(190, 237, 139, 0.42)';
+        context.strokeStyle = 'rgba(49, 156, 255, 0.48)';
         context.stroke();
 
         if (!reduceMotion) {
           const progress = (time / 1900 + index / edges.length) % 1;
           context.beginPath();
           context.arc(x1 + (x2 - x1) * progress, y1 + (y2 - y1) * progress, 2.5, 0, Math.PI * 2);
-          context.fillStyle = '#d5f064';
+          context.fillStyle = '#319cff';
           context.fill();
         }
       });
       points.forEach(({ x, y }) => {
         context.beginPath();
         context.arc(x * width, y * height, 4, 0, Math.PI * 2);
-        context.fillStyle = '#d5f064';
+        context.fillStyle = '#319cff';
         context.fill();
       });
     };

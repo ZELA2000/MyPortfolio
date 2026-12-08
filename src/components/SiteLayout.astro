@@ -130,9 +130,64 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <!doctype html>
 <html lang={locale}>
   <head>
+    <script is:inline>
+      (() => {
+        const key = 'gabriele-portfolio-theme';
+        const root = document.documentElement;
+        const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+        const validMode = (value) => value === 'light' || value === 'dark' || value === 'system';
+        let mode = 'system';
+
+        try {
+          const saved = window.localStorage.getItem(key);
+          if (validMode(saved)) mode = saved;
+        } catch {
+          // Storage may be unavailable; follow the system preference for this visit.
+        }
+
+        const apply = () => {
+          root.dataset.theme = mode === 'system' ? (systemPreference.matches ? 'dark' : 'light') : mode;
+          const control = document.querySelector('[data-theme-select]');
+          if (control) control.value = mode;
+        };
+
+        apply();
+        const syncControl = () => {
+          const control = document.querySelector('[data-theme-select]');
+          if (control) control.value = mode;
+        };
+        document.addEventListener('DOMContentLoaded', syncControl, { once: true });
+
+        const handleSystemChange = () => {
+          if (mode === 'system') apply();
+        };
+        if (typeof systemPreference.addEventListener === 'function') {
+          systemPreference.addEventListener('change', handleSystemChange);
+        } else {
+          systemPreference.addListener(handleSystemChange);
+        }
+        window.addEventListener('storage', (event) => {
+          if (event.key !== key && event.key !== null) return;
+          mode = validMode(event.newValue) ? event.newValue : 'system';
+          apply();
+        });
+
+        document.addEventListener('change', (event) => {
+          const control = event.target;
+          if (!(control instanceof HTMLSelectElement) || !control.matches('[data-theme-select]')) return;
+          mode = validMode(control.value) ? control.value : 'system';
+          try {
+            window.localStorage.setItem(key, mode);
+          } catch {
+            // Keep the selected theme for this page even if it cannot be persisted.
+          }
+          apply();
+        });
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#141d1b" />
+    <meta name="theme-color" content="#102033" />
     <meta name="author" content={site.profile.name} />
     <meta name="description" content={description} />
     <meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
