@@ -21,6 +21,7 @@ export interface ProfileRecord {
   skills?: string[];
   level?: string;
   credentialId?: string;
+  credentialType?: 'badge';
 }
 
 export interface SkillRecord {

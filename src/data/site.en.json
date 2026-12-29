@@ -97,6 +97,54 @@
     ],
     "certifications": [
       {
+        "title": "Google AI for App Building",
+        "issuer": "Google",
+        "date": "December 2026",
+        "url": "https://www.credly.com/badges/4e028f20-90f3-435d-86b3-6e14ef0ccf28/linked_in_profile",
+        "credentialType": "badge"
+      },
+      {
+        "title": "Google AI for Content Creation",
+        "issuer": "Google",
+        "date": "December 2026",
+        "url": "https://www.credly.com/badges/2f603f0a-e0b0-4c54-8511-39529cf1af16/linked_in_profile",
+        "credentialType": "badge"
+      },
+      {
+        "title": "Google AI for Data Analysis",
+        "issuer": "Google",
+        "date": "December 2026",
+        "url": "https://www.credly.com/badges/3317603d-6326-40d7-b2e5-a0ca089aed06/linked_in_profile",
+        "credentialType": "badge"
+      },
+      {
+        "title": "Google AI for Writing and Communicating",
+        "issuer": "Google",
+        "date": "December 2026",
+        "url": "https://www.credly.com/badges/860b234c-72fd-4acb-9288-0ea1dd8b68e3/linked_in_profile",
+        "credentialType": "badge"
+      },
+      {
+        "title": "Google AI for Brainstorming and Planning",
+        "issuer": "Google",
+        "date": "December 2026",
+        "credentialId": "AMIVOA0J45UG",
+        "url": "https://www.coursera.org/account/accomplishments/records/AMIVOA0J45UG"
+      },
+      {
+        "title": "Google AI for Research and Insights",
+        "issuer": "Google",
+        "date": "December 2026",
+        "credentialId": "U0VLYNPPVG89",
+        "url": "https://www.coursera.org/account/accomplishments/records/U0VLYNPPVG89"
+      },
+      {
+        "title": "Google Certificates by Multiversity",
+        "issuer": "Multiversity Group",
+        "date": "December 2026",
+        "credentialId": "aKNGii5jQf-jRoouYzH_zQ"
+      },
+      {
         "title": "AI Fundamentals",
         "issuer": "Google",
         "date": "November 2026",

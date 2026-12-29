@@ -39,7 +39,7 @@ Per aggiungere una voce usa `corepack pnpm content` e scegli **Aggiungere una vo
 - `profile.experience`, `education`, `certifications`, `languages`, `volunteering` e `drivingLicense`: record per i rispettivi gruppi della pagina Profilo.
 - `profile.skillGroups`: categorie di competenze e relative voci.
 
-Al momento entrambi i file contengono: 5 record `experience`, 6 `education`, 8 `certifications` (6 certificazioni LinkedIn e 2 attestati di sicurezza già presenti), 2 `skillGroups`, 2 `languages`, 1 `volunteering` e 1 `drivingLicense`. La pagina Profilo è disponibile all'URL italiano `/profilo/` e inglese `/en/about/`. I sei gruppi basati su array vengono mostrati singolarmente solo se il rispettivo array contiene almeno un elemento; il gruppo Competenze / Skills appare se `skillGroups` contiene almeno un gruppo. Anche l'area dei contenuti professionali appare solo se c'è almeno un gruppo popolato o un `summary` non vuoto. Non inserire record-segnaposto per mostrare sezioni.
+Al momento entrambi i file contengono: 5 record `experience`, 6 `education`, 15 `certifications` (tra cui 4 badge digitali Google aggiunti a dicembre 2026), 2 `skillGroups`, 2 `languages`, 1 `volunteering` e 1 `drivingLicense`. La pagina Profilo è disponibile all'URL italiano `/profilo/` e inglese `/en/about/`. Le certificazioni sono mostrate in una griglia dedicata, con un contrassegno esplicito per i record `credentialType: "badge"`; gli identificativi e i link di verifica vengono esposti quando disponibili. I sei gruppi basati su array vengono mostrati singolarmente solo se il rispettivo array contiene almeno un elemento; il gruppo Competenze / Skills appare se `skillGroups` contiene almeno un gruppo. Anche l'area dei contenuti professionali appare solo se c'è almeno un gruppo popolato o un `summary` non vuoto. Non inserire record-segnaposto per mostrare sezioni.
 
 ### Campi dei record
 
@@ -49,7 +49,8 @@ I tipi effettivi sono definiti in `src/data/routes.ts`. `ProfileRecord` è usato
 | --- | --- |
 | `title`, `role`, `name` | Intestazione, nel suddetto ordine di precedenza. |
 | `organization`, `location`, `period`, `issuer`, `date`, `level` | Metadati mostrati se presenti, separati da punti. |
-| `credentialId` | Metadato con etichetta localizzata. |
+| `credentialId` | Identificativo riportato nei metadati. |
+| `credentialType` | Per le certificazioni, il valore `"badge"` mostra il contrassegno localizzato «Badge digitale» / «Digital badge» e applica la presentazione dedicata. |
 | `description` | Paragrafo descrittivo. |
 | `highlights` | Array di stringhe visualizzato come elenco puntato. |
 | `skills` | Array di stringhe visualizzato soltanto per i record di `experience`. |

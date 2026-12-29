@@ -30,7 +30,15 @@ const {
 const site = content[locale];
 const page = site.pages[pageKey];
 const profileRecordMeta = (record: ProfileRecord) =>
-  [record.organization, record.location, record.period, record.issuer, record.date, record.level]
+  [
+    record.organization,
+    record.location,
+    record.period,
+    record.issuer,
+    record.date,
+    record.level,
+    record.credentialId && `${locale === 'it' ? 'ID' : 'ID'} ${record.credentialId}`,
+  ]
     .filter(Boolean)
     .join(' · ');
 const isProjects = pageKey === 'projects';
@@ -169,20 +177,65 @@ const breadcrumbs = [
             )}
             <section class="profile-record-group" data-profile-section={section.key} aria-labelledby={`profile-heading-${section.key}`}>
               <h2 id={`profile-heading-${section.key}`}>{section.title}</h2>
-              <div class="profile-record-list">
-                {section.records.map((record: ProfileRecord, index) => (
-                  <article class="profile-record" aria-labelledby={`profile-record-${section.key}-${index}`}>
-                    <h3 id={`profile-record-${section.key}-${index}`}>{record.title ?? record.role ?? record.name}</h3>
-                    {profileRecordMeta(record) && <p class="record-meta">{profileRecordMeta(record)}</p>}
-                    {record.description && <p>{record.description}</p>}
-                    {record.highlights?.length ? <ul class="profile-record-highlights">{record.highlights.map((highlight) => <li>{highlight}</li>)}</ul> : null}
-                    {section.key === 'experience' && record.skills?.length ? (
-                      <ul class="profile-record-skills" aria-label={locale === 'it' ? 'Competenze' : 'Skills'}>{record.skills.map((skill) => <li>{skill}</li>)}</ul>
-                    ) : null}
-                    {record.url && <a class="text-link" href={record.url} target="_blank" rel="noreferrer">{locale === 'it' ? 'Verifica' : 'Credential'} ↗</a>}
-                  </article>
-                ))}
-              </div>
+              {section.key === 'certifications' ? (
+                <div class="credential-wall">
+                  <div class="credential-wall-intro">
+                    <span>{String(section.records.length).padStart(2, '0')} {locale === 'it' ? 'CREDENZIALI' : 'CREDENTIALS'}</span>
+                    <p>{locale === 'it'
+                      ? 'Tutte le certificazioni e i badge, con emittente e riferimenti per consultare ogni credenziale.'
+                      : 'All certificates and badges, with their issuers and references to view each credential.'}</p>
+                  </div>
+                  <div class="profile-record-list certification-list credential-list">
+                    {section.records.map((record: ProfileRecord, index) => (
+                      <article class="profile-record credential-card" aria-labelledby={`profile-record-${section.key}-${index}`}>
+                        <div class="credential-card-top">
+                          <span class="credential-kind">
+                            <span class="credential-kind-mark" aria-hidden="true">✦</span>
+                            {record.credentialType === 'badge'
+                              ? (locale === 'it' ? 'Badge digitale' : 'Digital badge')
+                              : (locale === 'it' ? 'Certificato' : 'Certificate')}
+                          </span>
+                          <span class="credential-number">{String(index + 1).padStart(2, '0')}</span>
+                        </div>
+                        <p class="credential-issuer">{record.issuer}</p>
+                        <h3 id={`profile-record-${section.key}-${index}`}>{record.title ?? record.role ?? record.name}</h3>
+                        {(record.organization || record.location || record.period || record.date || record.level || record.credentialId) && (
+                          <p class="record-meta">
+                            {[record.organization, record.location, record.period, record.date, record.level, record.credentialId && `ID ${record.credentialId}`].filter(Boolean).join(' · ')}
+                          </p>
+                        )}
+                        {record.description && <p>{record.description}</p>}
+                        {record.url && (
+                          <a
+                            class="text-link"
+                            href={record.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${locale === 'it' ? 'Apri la credenziale' : 'View credential'}: ${record.title ?? record.role ?? record.name} — ${record.issuer}`}
+                          >
+                            {locale === 'it' ? 'Verifica credenziale' : 'View credential'} <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div class="profile-record-list">
+                  {section.records.map((record: ProfileRecord, index) => (
+                    <article class="profile-record" aria-labelledby={`profile-record-${section.key}-${index}`}>
+                      <h3 id={`profile-record-${section.key}-${index}`}>{record.title ?? record.role ?? record.name}</h3>
+                      {profileRecordMeta(record) && <p class="record-meta">{profileRecordMeta(record)}</p>}
+                      {record.description && <p>{record.description}</p>}
+                      {record.highlights?.length ? <ul class="profile-record-highlights">{record.highlights.map((highlight) => <li>{highlight}</li>)}</ul> : null}
+                      {section.key === 'experience' && record.skills?.length ? (
+                        <ul class="profile-record-skills" aria-label={locale === 'it' ? 'Competenze' : 'Skills'}>{record.skills.map((skill) => <li>{skill}</li>)}</ul>
+                      ) : null}
+                      {record.url && <a class="text-link" href={record.url} target="_blank" rel="noreferrer">{locale === 'it' ? 'Verifica credenziale' : 'View credential'} ↗</a>}
+                    </article>
+                  ))}
+                </div>
+              )}
             </section>
           </>
         ))}
